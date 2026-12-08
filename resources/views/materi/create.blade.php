@@ -1,0 +1,54 @@
+@extends('layouts.emateri', ['title' => 'Tambah Materi'])
+
+@section('content')
+<div class="mb-4">
+    <h4 class="fw-bold mb-1">Upload Materi Pembelajaran</h4>
+    <a href="{{ route('materi.index') }}" class="small text-decoration-none">&larr; Kembali ke daftar</a>
+</div>
+
+<div class="card card-soft p-4" style="max-width: 700px;">
+    <form action="{{ route('materi.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Mata Pelajaran</label>
+            <select name="mata_pelajaran_id" class="form-select" required>
+                <option value="">-- Pilih Mata Pelajaran --</option>
+                @foreach ($mapels as $mapel)
+                    <option value="{{ $mapel->id }}" {{ old('mata_pelajaran_id') == $mapel->id ? 'selected' : '' }}>
+                        {{ $mapel->kode_mapel }} - {{ $mapel->nama_mapel }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Kategori Materi</label>
+            <select name="kategori_id" class="form-select" required>
+                <option value="">-- Pilih Kategori --</option>
+                @foreach ($kategoris as $kat)
+                    <option value="{{ $kat->id }}" {{ old('kategori_id') == $kat->id ? 'selected' : '' }}>
+                        {{ $kat->nama_kategori }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Judul Materi</label>
+            <input type="text" name="judul" value="{{ old('judul') }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Deskripsi Singkat</label>
+            <textarea name="deskripsi" rows="3" class="form-control">{{ old('deskripsi') }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-semibold">File Materi (PDF, DOC, DOCX, PPT, PPTX - Maks. 10MB)</label>
+            <input type="file" name="file_materi" class="form-control" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-3 px-4">Simpan Materi</button>
+    </form>
+</div>
+@endsection
