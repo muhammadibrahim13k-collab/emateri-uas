@@ -3,79 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard | E-Materi</title>
+  <title>Dashboard | E-Materi - Sistem Informasi Pengelolaan Materi Pembelajaran</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    :root {
+      --bg-canvas: #eef2ff;
+      --ink-main: #0f172a;
+      --ink-muted: #64748b;
+      --accent-blue: #2563eb;
+      --accent-purple: #7c3aed;
+    }
     body {
-      background: #f4f7fe;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #e8efff 0%, #f3f0ff 50%, #e7f8f4 100%);
+      color: var(--ink-main);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #1e293b;
     }
     .sidebar {
       min-height: 100vh;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-right: 1px solid #e2e8f0;
       padding: 24px 16px;
     }
     .nav-pill-active {
-      background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(90deg, #3b82f6 0%, #7c3aed 100%);
       color: #fff !important;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 600;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+    }
+    .top-pill {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     .stat-card {
       border: none;
-      border-radius: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-    }
-    .card-blue { background: #eff6ff; }
-    .card-green { background: #ecfdf5; }
-    .card-yellow { background: #fffbeb; }
-    .card-purple { background: #f5f3ff; }
-    .panel-box {
-      background: #ffffff;
       border-radius: 20px;
-      padding: 24px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
-    .cert-showcase {
-      background: linear-gradient(135deg, #fffbeb 0%, #f5f3ff 55%, #eff6ff 100%);
-      border: 2px solid #f59e0b;
+    .card-blue { background: #e8f1ff; }
+    .card-green { background: #e6fbf2; }
+    .card-yellow { background: #fff8e6; }
+    .card-purple { background: #f3ecff; }
+    .panel-box {
+      background: rgba(255, 255, 255, 0.95);
       border-radius: 22px;
-      padding: 28px;
-      position: relative;
-      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.14);
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
     }
-    .cert-seal {
-      width: 64px;
-      height: 64px;
+    .row-strip {
+      border-radius: 18px;
+      padding: 16px 20px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .row-strip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+    }
+    .strip-blue { background: linear-gradient(90deg, #eff6ff 0%, #ffffff 45%); }
+    .strip-green { background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 45%); }
+    .strip-yellow { background: linear-gradient(90deg, #fffbeb 0%, #ffffff 45%); }
+    .strip-purple { background: linear-gradient(90deg, #f5f3ff 0%, #ffffff 45%); }
+    .num-badge {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #fff;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .title-bar {
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+    }
+    .cert-medal-box {
+      background: linear-gradient(180deg, #eef2ff 0%, #f5f3ff 100%);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      border: 1px solid #e0e7ff;
+    }
+    .medal-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #ffffff;
+      font-size: 2.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
-      flex-shrink: 0;
-    }
-    .badge-card {
-      border-radius: 18px;
-      padding: 18px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .badge-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      margin: 0 auto 12px;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.3);
     }
     @media print {
       .sidebar, .no-print {
         display: none !important;
       }
-      .cert-showcase {
+      body {
+        background: #ffffff !important;
+      }
+      .panel-box {
         box-shadow: none !important;
       }
     }
@@ -85,9 +127,12 @@
   <div class="container-fluid">
     <div class="row">
       <!-- Sidebar -->
-      <aside class="col-12 col-md-3 col-lg-2 sidebar d-flex flex-column justify-content-between">
+      <aside class="col-12 col-md-3 col-lg-2 sidebar d-flex flex-column justify-content-between no-print">
         <div>
-          <h4 class="fw-bold text-primary mb-1">📘 E-Materi.</h4>
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="badge bg-primary rounded-3 p-2">📘</span>
+            <h4 class="fw-bold text-primary mb-0">E-Materi.</h4>
+          </div>
           <div class="small text-muted mb-4">Student-Friendly Navigation</div>
 
           <ul class="nav flex-column gap-2 small" id="sidebarMenu">
@@ -101,7 +146,10 @@
               <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-materi">🗂️ Kelola Materi</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-kuis">✅ Tugas & Kuis <span class="badge bg-primary ms-1">Baru</span></a>
+              <a class="nav-link text-dark px-3 py-2 d-flex align-items-center justify-content-between" href="#" data-tab="tab-kuis">
+                <span>✅ Tugas & Kuis</span>
+                <span class="badge bg-primary rounded-pill">Baru</span>
+              </a>
             </li>
             <li class="nav-item">
               <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-sertifikat">🏅 Sertifikat & Prestasi</a>
@@ -113,12 +161,15 @@
         </div>
 
         <div class="pt-4 border-top">
-          <a href="index.html" class="btn btn-outline-secondary btn-sm w-100 rounded-3">← Kembali ke Login</a>
+          <a href="index.html" class="btn btn-outline-secondary btn-sm w-100 rounded-3 text-start px-3 py-2">
+            ↪ Keluar
+          </a>
         </div>
       </aside>
 
-      <!-- Main Content -->
-      <main class="col-12 col-md-9 col-lg-10 p-4">
+      <!-- Main Area -->
+      <main class="col-12 col-md-9 col-lg-10 p-3 p-md-4">
+        <!-- Header Bar -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 no-print">
           <div>
             <div class="text-muted small">Selamat datang kembali,</div>
@@ -126,61 +177,78 @@
           </div>
 
           <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="badge bg-warning-subtle text-dark border rounded-pill px-3 py-2">🔥 5 Hari Beruntun</span>
-            <span class="badge bg-white text-dark border rounded-pill px-3 py-2">
-              <strong class="text-primary">AZ</strong> Dosen Pengajar: <strong>Ahmad Zaki, M.Kom</strong>
-            </span>
+            <span class="top-pill fw-semibold">🔥 5 Hari Beruntun</span>
+            <button type="button" class="top-pill position-relative" onclick="alert('Notifikasi: 3 modul aktif & 1 jadwal praktikum minggu ini.')" title="Notifikasi">
+              🔔 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">1</span>
+            </button>
+            <div class="top-pill d-flex align-items-center gap-2">
+              <span class="badge bg-primary-subtle text-primary rounded-circle p-2 fw-bold">AZ</span>
+              <div class="lh-1">
+                <div class="text-muted" style="font-size: 0.7rem;">Dosen Pengajar:</div>
+                <div class="fw-bold small">Ahmad Zaki, M.Kom</div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 1. TAB DASHBOARD -->
+        <!-- 1. DASHBOARD -->
         <div id="tab-dashboard" class="tab-section">
-          <!-- 4 Stat Cards -->
           <div class="row g-3 mb-4">
             <div class="col-6 col-xl-3">
               <div class="card stat-card card-blue p-3 h-100">
-                <div class="small fw-semibold text-muted">Total Mata Pelajaran</div>
-                <div class="fs-2 fw-bold text-primary my-1">3</div>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="small fw-semibold text-muted">Total Mata Pelajaran</div>
+                  <span class="badge bg-primary rounded-3 p-2">📖</span>
+                </div>
+                <div class="fs-2 fw-bold text-primary my-1" id="dashTotalMapel">3</div>
                 <div class="small text-muted">1 Baru ditambahkan minggu ini</div>
               </div>
             </div>
             <div class="col-6 col-xl-3">
               <div class="card stat-card card-green p-3 h-100">
-                <div class="small fw-semibold text-muted">Total Dokumen Materi</div>
-                <div class="fs-2 fw-bold text-success my-1">4</div>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="small fw-semibold text-muted">Total Dokumen Materi</div>
+                  <span class="badge bg-success rounded-3 p-2">📄</span>
+                </div>
+                <div class="fs-2 fw-bold text-success my-1" id="dashTotalMateri">4</div>
                 <div class="small text-muted">PDF, Modul & Bahan Ajar</div>
               </div>
             </div>
             <div class="col-6 col-xl-3">
               <div class="card stat-card card-yellow p-3 h-100">
-                <div class="small fw-semibold text-muted">Kategori Materi</div>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="small fw-semibold text-muted">Kategori Materi</div>
+                  <span class="badge bg-warning text-dark rounded-3 p-2">🧩</span>
+                </div>
                 <div class="fs-2 fw-bold text-warning my-1">3</div>
                 <div class="small text-muted">Teori, Praktikum, Tugas</div>
               </div>
             </div>
             <div class="col-6 col-xl-3">
               <div class="card stat-card card-purple p-3 h-100">
-                <div class="small fw-semibold text-muted">Progress Belajar • Tugas Selesai</div>
-                <div class="d-flex align-items-center justify-content-between my-1">
-                  <span class="fw-bold text-primary">Poin Belajar: 1,250 XP</span>
-                  <span class="badge bg-primary rounded-pill">75%</span>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="small fw-semibold text-muted">Progress Belajar</div>
+                    <div class="fw-bold small">Tugas Selesai</div>
+                  </div>
+                  <span class="badge bg-white text-primary border rounded-pill px-2 py-1">75%</span>
                 </div>
-                <div class="progress" style="height: 8px;">
+                <div class="progress my-2" style="height: 8px;">
                   <div class="progress-bar bg-primary" style="width: 75%;"></div>
                 </div>
+                <div class="small text-muted">Poin Belajar: <strong class="text-dark">1,250 XP</strong> 🏆</div>
               </div>
             </div>
           </div>
 
-          <!-- Chart & Materi Terbaru -->
           <div class="row g-4">
             <div class="col-12 col-lg-7">
               <div class="panel-box h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                   <h5 class="fw-bold mb-0">Statistik Belajar per Mata Pelajaran</h5>
-                  <button class="btn btn-outline-primary btn-sm rounded-3" onclick="window.print()">📄 Laporan PDF</button>
+                  <button type="button" class="btn btn-outline-primary btn-sm rounded-3 no-print" onclick="window.print()">📄 Laporan PDF</button>
                 </div>
-                <canvas id="belajarChart" height="170"></canvas>
+                <canvas id="belajarChart" height="175"></canvas>
               </div>
             </div>
 
@@ -188,7 +256,7 @@
               <div class="panel-box h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                   <h5 class="fw-bold mb-0">Materi Terbaru Diunggah</h5>
-                  <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="bukaTab('tab-materi')">+ Upload</button>
+                  <button type="button" class="btn btn-primary btn-sm rounded-3 no-print" onclick="bukaTab('tab-materi')">+ Upload</button>
                 </div>
 
                 <div class="border rounded-4 p-3 mb-3">
@@ -205,7 +273,7 @@
                   <div class="text-end small text-muted mt-1">80% Selesai</div>
                 </div>
 
-                <div class="border rounded-4 p-3">
+                <div class="border rounded-4 p-3 mb-3">
                   <div class="d-flex justify-content-between align-items-start gap-2">
                     <div>
                       <div class="fw-bold small">Modul Praktikum CRUD, Upload File & DomPDF</div>
@@ -218,443 +286,351 @@
                   </div>
                   <div class="text-end small text-muted mt-1">65% Selesai</div>
                 </div>
+
+                <div class="border rounded-4 p-3">
+                  <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                      <div class="fw-bold small">Relasi Tabel Database & Migration</div>
+                      <div class="text-muted small">Basis Data & Pengembangan Web</div>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill">Teori</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. TAB MATA PELAJARAN -->
+        <!-- 2. MATA PELAJARAN -->
         <div id="tab-mapel" class="tab-section d-none">
-          <div class="panel-box">
-            <h5 class="fw-bold mb-3">📖 Mata Pelajaran — PTIK 5D</h5>
-            <div class="row g-3">
-              <div class="col-12 col-md-4">
-                <div class="border rounded-4 p-3 h-100">
-                  <span class="badge bg-primary-subtle text-primary mb-2">Semester 5</span>
-                  <h6 class="fw-bold">Bahasa Pemrograman III (PHP/MySQL)</h6>
-                  <p class="small text-muted mb-2">Fokus pada MVC, Laravel, CRUD, dan laporan PDF.</p>
-                  <div class="small fw-semibold text-success">Progress: 75%</div>
-                </div>
-              </div>
-              <div class="col-12 col-md-4">
-                <div class="border rounded-4 p-3 h-100">
-                  <span class="badge bg-success-subtle text-success mb-2">Semester 5</span>
-                  <h6 class="fw-bold">Basis Data & Pengembangan Web</h6>
-                  <p class="small text-muted mb-2">Relasi tabel, normalisasi database, dan integrasi web.</p>
-                  <div class="small fw-semibold text-success">Progress: 70%</div>
-                </div>
-              </div>
-              <div class="col-12 col-md-4">
-                <div class="border rounded-4 p-3 h-100">
-                  <span class="badge bg-warning-subtle text-warning-emphasis mb-2">Semester 5</span>
-                  <h6 class="fw-bold">Bahasa Pemrograman</h6>
-                  <p class="small text-muted mb-2">Dasar algoritma, logika pemrograman, dan struktur kode.</p>
-                  <div class="small fw-semibold text-success">Progress: 80%</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. TAB KELOLA MATERI -->
-        <div id="tab-materi" class="tab-section d-none">
           <div class="panel-box mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
               <div>
-                <h5 class="fw-bold mb-0">🗂️ Kelola Materi & Dokumen Belajar</h5>
-                <div class="small text-muted">Cari modul, saring berdasarkan kategori, baca ringkasan, atau tambahkan materi baru.</div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-2">📘 Kurikulum & Kelas Aktif</span>
+                <h3 class="fw-bold mb-1">Manajemen Mata Pelajaran</h3>
+                <div class="text-muted small">Kelola daftar mata pelajaran, dosen pengampu, serta pantau jumlah materi tiap kelas.</div>
               </div>
-              <button type="button" class="btn btn-primary btn-sm rounded-3 px-3" onclick="toggleFormMateri()">
-                + Tambah Materi
+              <button type="button" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold no-print" onclick="toggleBox('boxTambahMapel')">
+                + Tambah Mata Pelajaran
               </button>
             </div>
 
-            <!-- Form Tambah Materi (Bisa Ditutup/Buka) -->
-            <div id="formTambahMateriBox" class="border rounded-4 p-3 bg-light mb-4 d-none">
-              <div class="fw-bold small mb-2">Tambah Materi / Modul Baru</div>
+            <div id="boxTambahMapel" class="border rounded-4 p-3 bg-light mt-3 d-none no-print">
               <div class="row g-2">
-                <div class="col-12 col-md-5">
-                  <input type="text" id="inputJudulMateri" class="form-control form-control-sm" placeholder="Contoh: Modul Laravel Eloquent & Blade">
+                <div class="col-12 col-md-2">
+                  <input type="text" id="mapelKodeInput" class="form-control form-control-sm" placeholder="Kode (PTIK503)">
                 </div>
                 <div class="col-12 col-md-4">
-                  <select id="inputMapelMateri" class="form-select form-select-sm">
+                  <input type="text" id="mapelNamaInput" class="form-control form-control-sm" placeholder="Nama Mata Pelajaran">
+                </div>
+                <div class="col-12 col-md-3">
+                  <input type="text" id="mapelDosenInput" class="form-control form-control-sm" value="Ahmad Zaki, M.Kom" placeholder="Dosen Pengampu">
+                </div>
+                <div class="col-6 col-md-1">
+                  <input type="number" id="mapelJmlInput" class="form-control form-control-sm" value="1" min="0">
+                </div>
+                <div class="col-6 col-md-2 d-grid">
+                  <button type="button" class="btn btn-success btn-sm" onclick="tambahMapel()">Simpan Mapel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-box mb-4 no-print">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-9">
+                <input type="text" id="cariMapelInput" class="form-control rounded-3" placeholder="Cari kode, nama mata pelajaran, atau dosen..." oninput="renderMapel()">
+              </div>
+              <div class="col-6 col-md-2 d-grid">
+                <button type="button" class="btn btn-dark rounded-3 fw-semibold" onclick="renderMapel()">Cari</button>
+              </div>
+              <div class="col-6 col-md-1 d-grid">
+                <button type="button" class="btn btn-outline-secondary rounded-3" onclick="resetCariMapel()">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="listMapelContainer" class="d-flex flex-column gap-3"></div>
+        </div>
+
+        <!-- 3. KELOLA MATERI -->
+        <div id="tab-materi" class="tab-section d-none">
+          <div class="panel-box mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-2">📂 Pusat Bahan Ajar Siswa</span>
+                <h3 class="fw-bold mb-1">Kelola Materi Pembelajaran</h3>
+                <div class="text-muted small">Cari, filter, unduh dokumen materi, dan cetak laporan PDF dengan cepat.</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 no-print">
+                <button type="button" class="btn btn-outline-primary rounded-3 px-3 py-2 fw-semibold" onclick="window.print()">📄 Cetak PDF</button>
+                <button type="button" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold" onclick="toggleBox('boxTambahMateri')">+ Tambah Materi</button>
+              </div>
+            </div>
+
+            <div id="boxTambahMateri" class="border rounded-4 p-3 bg-light mt-3 d-none no-print">
+              <div class="row g-2">
+                <div class="col-12 col-md-4">
+                  <input type="text" id="materiJudulInput" class="form-control form-control-sm" placeholder="Judul Materi">
+                </div>
+                <div class="col-12 col-md-4">
+                  <input type="text" id="materiDescInput" class="form-control form-control-sm" placeholder="Deskripsi singkat materi">
+                </div>
+                <div class="col-6 col-md-2">
+                  <select id="materiMapelSelect" class="form-select form-select-sm">
                     <option value="Bahasa Pemrograman III (PHP/MySQL)">Bahasa Pemrograman III (PHP/MySQL)</option>
                     <option value="Basis Data & Pengembangan Web">Basis Data & Pengembangan Web</option>
-                    <option value="Bahasa Pemrograman">Bahasa Pemrograman</option>
+                    <option value="BAHASA PEMOGRAMAN">BAHASA PEMOGRAMAN</option>
                   </select>
                 </div>
                 <div class="col-6 col-md-2">
-                  <select id="inputKategoriMateri" class="form-select form-select-sm">
+                  <select id="materiKatSelect" class="form-select form-select-sm">
                     <option value="Teori">Teori</option>
                     <option value="Praktikum">Praktikum</option>
                     <option value="Tugas">Tugas</option>
                   </select>
                 </div>
-                <div class="col-6 col-md-1 d-grid">
-                  <button type="button" class="btn btn-success btn-sm" onclick="simpanMateriBaru()">Simpan</button>
+                <div class="col-12 text-end mt-2">
+                  <button type="button" class="btn btn-success btn-sm px-3" onclick="tambahMateri()">Simpan Materi</button>
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Filter & Pencarian -->
-            <div class="row g-2 mb-3 align-items-center">
-              <div class="col-12 col-md-6">
-                <input
-                  type="text"
-                  id="cariMateriInput"
-                  class="form-control form-control-sm rounded-3"
-                  placeholder="🔍 Cari judul materi atau mata pelajaran..."
-                  oninput="filterMateri()"
-                >
+          <div class="panel-box mb-4 no-print">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-5">
+                <input type="text" id="cariMateriInput" class="form-control rounded-3" placeholder="Cari judul materi..." oninput="renderMateri()">
               </div>
-              <div class="col-12 col-md-6 d-flex flex-wrap gap-1 justify-content-md-end">
-                <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Semua" onclick="pilihKategoriMateri('Semua', this)">Semua</button>
-                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Teori" onclick="pilihKategoriMateri('Teori', this)">Teori</button>
-                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Praktikum" onclick="pilihKategoriMateri('Praktikum', this)">Praktikum</button>
-                <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Tugas" onclick="pilihKategoriMateri('Tugas', this)">Tugas</button>
+              <div class="col-6 col-md-2">
+                <select id="filterKatMateri" class="form-select rounded-3" onchange="renderMateri()">
+                  <option value="Semua">Semua Kategori</option>
+                  <option value="Teori">Teori</option>
+                  <option value="Praktikum">Praktikum</option>
+                  <option value="Tugas">Tugas</option>
+                </select>
               </div>
-            </div>
-
-            <!-- Tabel Materi -->
-            <div class="table-responsive">
-              <table class="table align-middle mb-0" id="tabelMateri">
-                <thead>
-                  <tr class="text-muted small border-bottom">
-                    <th>Judul Materi</th>
-                    <th>Mata Pelajaran</th>
-                    <th>Kategori</th>
-                    <th style="min-width: 140px;">Progress</th>
-                    <th class="text-end">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody class="small" id="tbodyMateri">
-                  <tr data-kategori="Teori" data-ringkasan="Mempelajari alur request dari routes/web.php menuju Controller dan Blade View pada framework Laravel.">
-                    <td class="fw-semibold">Pengenalan Arsitektur MVC & Routing Laravel</td>
-                    <td>Bahasa Pemrograman III (PHP/MySQL)</td>
-                    <td><span class="badge bg-primary-subtle text-primary rounded-pill">Teori</span></td>
-                    <td>
-                      <div class="d-flex justify-content-between small mb-1">
-                        <span class="fw-semibold text-primary label-persen">80%</span>
-                      </div>
-                      <div class="progress" style="height: 6px;">
-                        <div class="progress-bar bg-primary bar-persen" style="width: 80%;"></div>
-                      </div>
-                    </td>
-                    <td class="text-end text-nowrap">
-                      <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
-                      <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
-                    </td>
-                  </tr>
-
-                  <tr data-kategori="Praktikum" data-ringkasan="Praktik membuat operasi Create, Read, Update, Delete (CRUD), unggah file, dan ekspor laporan PDF menggunakan PHP/MySQL.">
-                    <td class="fw-semibold">Modul Praktikum CRUD, Upload File & DomPDF</td>
-                    <td>Bahasa Pemrograman III (PHP/MySQL)</td>
-                    <td><span class="badge text-white rounded-pill" style="background-color: #7c3aed;">Praktikum</span></td>
-                    <td>
-                      <div class="d-flex justify-content-between small mb-1">
-                        <span class="fw-semibold text-primary label-persen">65%</span>
-                      </div>
-                      <div class="progress" style="height: 6px;">
-                        <div class="progress-bar bar-persen" style="width: 65%; background-color: #7c3aed;"></div>
-                      </div>
-                    </td>
-                    <td class="text-end text-nowrap">
-                      <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
-                      <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
-                    </td>
-                  </tr>
-
-                  <tr data-kategori="Teori" data-ringkasan="Membahas perancangan relasi antar tabel (one-to-many, many-to-many) serta penulisan query SQL yang rapi.">
-                    <td class="fw-semibold">Relasi Tabel Database & Query SQL</td>
-                    <td>Basis Data & Pengembangan Web</td>
-                    <td><span class="badge bg-info-subtle text-dark rounded-pill">Teori</span></td>
-                    <td>
-                      <div class="d-flex justify-content-between small mb-1">
-                        <span class="fw-semibold text-primary label-persen">70%</span>
-                      </div>
-                      <div class="progress" style="height: 6px;">
-                        <div class="progress-bar bg-info bar-persen" style="width: 70%;"></div>
-                      </div>
-                    </td>
-                    <td class="text-end text-nowrap">
-                      <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
-                      <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Panel Ringkasan Materi Terpilih -->
-            <div id="boxRingkasanMateri" class="border rounded-4 p-3 mt-3 bg-primary-subtle bg-opacity-25 d-none">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <strong id="judulRingkasanAktif" class="small text-primary">Ringkasan Materi</strong>
-                <button type="button" class="btn-close btn-sm" aria-label="Tutup" onclick="document.getElementById('boxRingkasanMateri').classList.add('d-none')"></button>
+              <div class="col-6 col-md-3">
+                <select id="filterMapelMateri" class="form-select rounded-3" onchange="renderMateri()">
+                  <option value="Semua">Semua Mapel</option>
+                  <option value="Bahasa Pemrograman III (PHP/MySQL)">Bahasa Pemrograman III (PHP/MySQL)</option>
+                  <option value="Basis Data & Pengembangan Web">Basis Data & Pengembangan Web</option>
+                  <option value="BAHASA PEMOGRAMAN">BAHASA PEMOGRAMAN</option>
+                </select>
               </div>
-              <p id="isiRingkasanAktif" class="small text-dark mb-0"></p>
+              <div class="col-6 col-md-1 d-grid">
+                <button type="button" class="btn btn-dark rounded-3 fw-semibold" onclick="renderMateri()">Filter</button>
+              </div>
+              <div class="col-6 col-md-1 d-grid">
+                <button type="button" class="btn btn-outline-secondary rounded-3" onclick="resetFilterMateri()">Reset</button>
+              </div>
             </div>
           </div>
+
+          <div id="listMateriContainer" class="d-flex flex-column gap-3"></div>
         </div>
 
-        <!-- 4. TAB TUGAS & KUIS -->
+        <!-- 4. TUGAS & KUIS -->
         <div id="tab-kuis" class="tab-section d-none">
           <div class="panel-box mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <h5 class="fw-bold mb-0">✅ Kuis Interaktif (5 Soal)</h5>
-              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2" id="skorKuisBadge">Skor Kuis: 0 / 5</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+              <div>
+                <h3 class="fw-bold mb-1">Tugas & Kuis Pembelajaran</h3>
+                <div class="text-muted small">Pelajari ringkasan materi, kerjakan kuis interaktif, dan lihat pembahasan jawabannya.</div>
+              </div>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 fw-semibold">✨ Modul Interaktif Aktif</span>
             </div>
 
-            <!-- Soal 1 -->
-            <div class="border rounded-4 p-3 mb-3">
-              <div class="fw-bold mb-2">1. Apa fungsi utama file <code>routes/web.php</code> di Laravel?</div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis1" id="q1a" value="salah">
-                <label class="form-check-label" for="q1a">Menyimpan password database MySQL</label>
-              </div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis1" id="q1b" value="benar">
-                <label class="form-check-label" for="q1b">Mendefinisikan rute URL dan menghubungkannya ke Controller/View</label>
-              </div>
-              <div class="form-check small">
-                <input class="form-check-input" type="radio" name="kuis1" id="q1c" value="salah">
-                <label class="form-check-label" for="q1c">Mengompres file gambar menjadi ZIP</label>
-              </div>
+            <div class="d-flex flex-wrap gap-2 no-print">
+              <button type="button" id="btnSubKuis" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold" onclick="switchSubKuis('kuis')">
+                ☑️ Materi & Kuis Pilihan Ganda
+              </button>
+              <button type="button" id="btnSubTugas" class="btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold" onclick="switchSubKuis('tugas')">
+                📝 Tugas Proyek & Jawaban
+              </button>
             </div>
-
-            <!-- Soal 2 -->
-            <div class="border rounded-4 p-3 mb-3">
-              <div class="fw-bold mb-2">2. Perintah Artisan manakah yang digunakan untuk menjalankan server pengembangan lokal Laravel?</div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis2" id="q2a" value="benar">
-                <label class="form-check-label" for="q2a"><code>php artisan serve</code></label>
-              </div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis2" id="q2b" value="salah">
-                <label class="form-check-label" for="q2b"><code>php artisan database:drop</code></label>
-              </div>
-              <div class="form-check small">
-                <input class="form-check-input" type="radio" name="kuis2" id="q2c" value="salah">
-                <label class="form-check-label" for="q2c"><code>git push origin main</code></label>
-              </div>
-            </div>
-
-            <!-- Soal 3 -->
-            <div class="border rounded-4 p-3 mb-3">
-              <div class="fw-bold mb-2">3. Dalam arsitektur MVC, komponen manakah yang bertugas mengatur logika aplikasi dan mengambil data?</div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis3" id="q3a" value="salah">
-                <label class="form-check-label" for="q3a">View (Blade)</label>
-              </div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis3" id="q3b" value="benar">
-                <label class="form-check-label" for="q3b">Controller & Model</label>
-              </div>
-              <div class="form-check small">
-                <input class="form-check-input" type="radio" name="kuis3" id="q3c" value="salah">
-                <label class="form-check-label" for="q3c">CSS Stylesheet</label>
-              </div>
-            </div>
-
-            <!-- Soal 4 -->
-            <div class="border rounded-4 p-3 mb-3">
-              <div class="fw-bold mb-2">4. File konfigurasi manakah pada Laravel yang menyimpan pengaturan nama database, username, dan password MySQL?</div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis4" id="q4a" value="benar">
-                <label class="form-check-label" for="q4a"><code>.env</code></label>
-              </div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis4" id="q4b" value="salah">
-                <label class="form-check-label" for="q4b"><code>package.json</code></label>
-              </div>
-              <div class="form-check small">
-                <input class="form-check-input" type="radio" name="kuis4" id="q4c" value="salah">
-                <label class="form-check-label" for="q4c"><code>README.md</code></label>
-              </div>
-            </div>
-
-            <!-- Soal 5 -->
-            <div class="border rounded-4 p-3 mb-3">
-              <div class="fw-bold mb-2">5. Mengapa GitHub Pages tidak bisa menjalankan query MySQL secara langsung?</div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis5" id="q5a" value="salah">
-                <label class="form-check-label" for="q5a">Karena GitHub Pages hanya mendukung bahasa Python</label>
-              </div>
-              <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis5" id="q5b" value="salah">
-                <label class="form-check-label" for="q5b">Karena ukuran file HTML dibatasi 10 KB</label>
-              </div>
-              <div class="form-check small">
-                <input class="form-check-input" type="radio" name="kuis5" id="q5c" value="benar">
-                <label class="form-check-label" for="q5c">Karena GitHub Pages melayani situs statis (HTML/CSS/JS) tanpa server PHP/MySQL</label>
-              </div>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="cekSemuaKuis()">Cek Semua Jawaban</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" onclick="resetKuis()">Reset Kuis</button>
-            </div>
-            <div id="hasilKuis" class="small mt-3 fw-semibold"></div>
           </div>
 
-          <!-- Daftar Tugas -->
-          <div class="panel-box">
-            <h5 class="fw-bold mb-3">📝 Daftar Tugas Kuliah — PTIK 5D</h5>
-            <div class="list-group list-group-flush small">
-              <div class="list-group-item d-flex justify-content-between align-items-center py-3">
-                <div>
-                  <div class="fw-bold">Tugas 1: CRUD & Relasi Database E-Materi</div>
-                  <div class="text-muted">Bahasa Pemrograman III (PHP/MySQL) • Tenggat: Minggu Ini</div>
+          <!-- Sub-tab Kuis -->
+          <div id="subKuisPanel" class="row g-4">
+            <div class="col-12 col-lg-5">
+              <div class="panel-box h-100">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-2">Ringkasan Materi</span>
+                <h5 class="fw-bold mb-1">Arsitektur MVC, CRUD & Relasi Database Laravel</h5>
+                <div class="small text-muted mb-4">Dosen Pengampu: <strong>Ahmad Zaki, M.Kom</strong></div>
+
+                <div class="border rounded-4 p-3 mb-3 bg-primary-subtle bg-opacity-25">
+                  <div class="fw-bold small text-primary mb-1">1. Konsep MVC (Model-View-Controller)</div>
+                  <div class="small text-muted">Model mengelola struktur & relasi tabel database, View (Blade) menampilkan antarmuka pengguna, dan Controller mengatur alur logika permintaan HTTP.</div>
                 </div>
-                <span class="badge bg-success rounded-pill">Selesai</span>
+
+                <div class="border rounded-4 p-3 mb-3 bg-success-subtle bg-opacity-25">
+                  <div class="fw-bold small text-success mb-1">2. Relasi Eloquent (One-to-Many)</div>
+                  <div class="small text-muted">Satu <code>MataPelajaran</code> memiliki banyak <code>Materi</code> (<code>hasMany</code>), sedangkan setiap <code>Materi</code> terhubung ke satu mata pelajaran (<code>belongsTo</code>).</div>
+                </div>
+
+                <div class="border rounded-4 p-3 bg-warning-subtle bg-opacity-25">
+                  <div class="fw-bold small text-warning-emphasis mb-1">3. Keamanan & Upload File</div>
+                  <div class="small text-muted">Middleware auth melindungi halaman dari akses tidak sah, sementara validasi form & storage link memastikan file tersimpan aman.</div>
+                </div>
               </div>
-              <div class="list-group-item d-flex justify-content-between align-items-center py-3">
-                <div>
-                  <div class="fw-bold">Tugas 2: Cetak Laporan PDF & Validasi Form</div>
-                  <div class="text-muted">Bahasa Pemrograman III (PHP/MySQL) • Tenggat: Minggu Ini</div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="panel-box h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                  <div>
+                    <h5 class="fw-bold mb-0">Kuis Pemrograman Web Laravel (5 Soal)</h5>
+                    <div class="small text-muted" id="statusSkorKuis">Pilih jawaban lalu klik Cek Hasil Kuis</div>
+                  </div>
+                  <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 no-print" onclick="toggleKunciJawaban()">
+                    🔑 Lihat Kunci Jawaban
+                  </button>
                 </div>
-                <span class="badge bg-success rounded-pill">Selesai</span>
+
+                <div id="soalKuisContainer" class="d-flex flex-column gap-3"></div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                  <button type="button" class="btn btn-primary rounded-3 px-4 fw-semibold" onclick="cekHasilKuis()">Cek Hasil Kuis</button>
+                  <button type="button" class="btn btn-outline-secondary rounded-3 px-3" onclick="resetKuisSoal()">Reset Jawaban</button>
+                </div>
+
+                <div id="pembahasanKuisBox" class="border rounded-4 p-3 mt-3 bg-light d-none small"></div>
               </div>
-              <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+            </div>
+          </div>
+
+          <!-- Sub-tab Tugas Proyek -->
+          <div id="subTugasPanel" class="panel-box d-none">
+            <h5 class="fw-bold mb-3">📝 Tugas Proyek & Jawaban — PTIK 5D</h5>
+            <div class="d-flex flex-column gap-3">
+              <div class="row-strip d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
-                  <div class="fw-bold">Tugas 3: Dokumentasi & Publikasi Link Demo</div>
-                  <div class="text-muted">Praktikum Proyek E-Materi • Siap Presentasi</div>
+                  <div class="fw-bold">1. Implementasi CRUD & Relasi Database E-Materi</div>
+                  <div class="small text-muted">Bahasa Pemrograman III (PHP/MySQL) • Jawaban/Catatan: Controller, Model & migrasi tabel sudah disiapkan.</div>
                 </div>
-                <button type="button" class="btn btn-outline-primary btn-sm rounded-3" onclick="tandaiTugasSelesai(this)">Tandai Selesai</button>
+                <span class="badge bg-success rounded-pill px-3 py-2">Selesai</span>
+              </div>
+              <div class="row-strip d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                  <div class="fw-bold">2. Cetak Laporan PDF & Validasi Form</div>
+                  <div class="small text-muted">Bahasa Pemrograman III (PHP/MySQL) • Jawaban/Catatan: Fitur cetak laporan tersedia dan teruji.</div>
+                </div>
+                <span class="badge bg-success rounded-pill px-3 py-2">Selesai</span>
+              </div>
+              <div class="row-strip d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                  <div class="fw-bold">3. Publikasi & Presentasi Modul E-Materi</div>
+                  <div class="small text-muted">Praktikum Proyek E-Materi • Siap demonstrasi di kelas.</div>
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-3 no-print" onclick="tandaiSelesaiBadge(this)">Tandai Selesai</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 5. TAB SERTIFIKAT & PRESTASI -->
+        <!-- 5. SERTIFIKAT & PRESTASI -->
         <div id="tab-sertifikat" class="tab-section d-none">
-          <!-- Kartu Sertifikat Utama -->
-          <div class="cert-showcase mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-              <div class="d-flex align-items-center gap-3">
-                <div class="cert-seal">🏆</div>
-                <div>
-                  <span class="badge bg-warning-subtle text-dark border border-warning rounded-pill px-3 py-1 mb-1">
-                    Sertifikat Penyelesaian Modul
-                  </span>
-                  <h4 class="fw-bold mb-0">Sertifikat Prestasi Belajar E-Materi</h4>
-                  <div class="small text-muted">Program Kelas PTIK 5D • E-Materi Learning Portal</div>
-                </div>
+          <div class="panel-box mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <h3 class="fw-bold mb-1">Sertifikat & Prestasi Belajar</h3>
+                <div class="text-muted small">Apresiasi pencapaian modul dan poin keaktifan belajar siswa.</div>
               </div>
-              <button type="button" class="btn btn-dark btn-sm rounded-3 no-print" onclick="window.print()">
+              <button type="button" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold no-print" onclick="window.print()">
                 🖨️ Cetak Sertifikat
               </button>
             </div>
-
-            <div class="bg-white rounded-4 p-4 border mb-4 text-center">
-              <div class="small text-uppercase text-muted fw-semibold">Diberikan dengan bangga kepada</div>
-              <h3 class="fw-bold text-primary my-2">Muhammad Ibrahim</h3>
-              <p class="small text-muted mx-auto mb-3" style="max-width: 620px;">
-                Atas keaktifan menyelesaikan modul pembelajaran, latihan praktik, serta pengumpulan tugas pada mata pelajaran
-                <strong>Bahasa Pemrograman III (PHP/MySQL)</strong> dan <strong>Basis Data & Pengembangan Web</strong>.
-              </p>
-              <div class="d-flex flex-wrap justify-content-center gap-3 small">
-                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">⭐ Total: 1,250 XP</span>
-                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">✅ Progress: 75%</span>
-                <span class="badge bg-warning-subtle text-dark rounded-pill px-3 py-2">👨‍🏫 Dosen: Ahmad Zaki, M.Kom</span>
-              </div>
-            </div>
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted pt-2 border-top">
-              <div>ID Sertifikat: <strong>EM-PTIK5D-2026-001</strong></div>
-              <div>Status: <span class="badge bg-success rounded-pill">Terverifikasi</span></div>
-            </div>
           </div>
 
-          <!-- Lencana / Achievement Badges -->
-          <div class="panel-box no-print">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <h5 class="fw-bold mb-0">🏅 Koleksi Lencana & Pencapaian Siswa</h5>
-              <span class="small text-muted">3 dari 4 Lencana Terbuka</span>
+          <div class="row g-4">
+            <div class="col-12 col-lg-8">
+              <div class="panel-box h-100">
+                <div class="row g-4 align-items-center">
+                  <div class="col-12 col-sm-4">
+                    <div class="cert-medal-box">
+                      <div class="medal-circle">★</div>
+                      <span class="badge bg-warning-subtle text-dark rounded-pill px-3 py-1 small">● Terverifikasi E-Materi</span>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-8">
+                    <div class="small fw-bold text-primary text-uppercase mb-1">Sertifikat Penghargaan Belajar</div>
+                    <h2 class="fw-bold mb-2">Muhammad Ibrahim</h2>
+                    <p class="text-muted small mb-3">
+                      Telah menyelesaikan pembelajaran interaktif dan aktif berkontribusi pada modul <strong>Pengembangan Web & Pengelolaan Materi Pembelajaran</strong>.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                      <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">🏆 Poin Belajar: 1,250 XP</span>
+                      <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">🔥 5 Hari Beruntun</span>
+                      <span class="badge bg-info-subtle text-dark rounded-pill px-3 py-2">✅ Progress 75%</span>
+                    </div>
+                    <div class="row pt-3 border-top small">
+                      <div class="col-6">
+                        <div class="text-muted">Dosen Pengampu:</div>
+                        <div class="fw-bold">Ahmad Zaki, M.Kom</div>
+                      </div>
+                      <div class="col-6">
+                        <div class="text-muted">Tanggal:</div>
+                        <div class="fw-bold">14 Dec 2026</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="row g-3">
-              <div class="col-12 col-md-6 col-xl-3">
-                <div class="badge-card h-100">
-                  <div class="fs-3 mb-2">🔥</div>
-                  <div class="fw-bold small">Streak 5 Hari Beruntun</div>
-                  <div class="text-muted small mb-2">Konsisten membuka materi 5 hari berturut-turut.</div>
-                  <span class="badge bg-success-subtle text-success rounded-pill">Terbuka</span>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6 col-xl-3">
-                <div class="badge-card h-100">
-                  <div class="fs-3 mb-2">⚡</div>
-                  <div class="fw-bold small">Kolektor 1,250 XP</div>
-                  <div class="text-muted small mb-2">Mengumpulkan poin dari modul & latihan praktik.</div>
-                  <span class="badge bg-success-subtle text-success rounded-pill">Terbuka</span>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6 col-xl-3">
-                <div class="badge-card h-100">
-                  <div class="fs-3 mb-2">💻</div>
-                  <div class="fw-bold small">Praktikum MVC & CRUD</div>
-                  <div class="text-muted small mb-2">Menyelesaikan modul dasar Laravel & database.</div>
-                  <span class="badge bg-success-subtle text-success rounded-pill">Terbuka</span>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6 col-xl-3">
-                <div class="badge-card h-100 bg-light opacity-75">
-                  <div class="fs-3 mb-2">👑</div>
-                  <div class="fw-bold small">Master 100% Modul</div>
-                  <div class="text-muted small mb-2">Selesaikan seluruh modul & kuis hingga 100%.</div>
-                  <span class="badge bg-secondary-subtle text-secondary rounded-pill">Terkunci (75%)</span>
+            <div class="col-12 col-lg-4">
+              <div class="panel-box h-100">
+                <h5 class="fw-bold mb-3">Koleksi Lencana Siswa</h5>
+                <div class="d-flex flex-column gap-3">
+                  <div class="border rounded-4 p-3 d-flex align-items-center gap-3">
+                    <span class="badge bg-primary-subtle text-primary rounded-3 p-3 fw-bold">&lt;/&gt;</span>
+                    <div>
+                      <div class="fw-bold small">Web Explorer</div>
+                      <div class="text-muted small">Aktif mengeksporasi materi & modul</div>
+                    </div>
+                  </div>
+                  <div class="border rounded-4 p-3 d-flex align-items-center gap-3">
+                    <span class="badge bg-success-subtle text-success rounded-3 p-3 fw-bold">⚡</span>
+                    <div>
+                      <div class="fw-bold small">Konsisten Belajar</div>
+                      <div class="text-muted small">Mempertahankan streak harian</div>
+                    </div>
+                  </div>
+                  <div class="border rounded-4 p-3 d-flex align-items-center gap-3">
+                    <span class="badge bg-warning-subtle text-warning-emphasis rounded-3 p-3 fw-bold">🏅</span>
+                    <div>
+                      <div class="fw-bold small">Pejuang Praktikum</div>
+                      <div class="text-muted small">Menyelesaikan modul praktik Laravel & SQL</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 6. TAB JADWAL BELAJAR -->
+        <!-- 6. JADWAL BELAJAR -->
         <div id="tab-jadwal" class="tab-section d-none">
-          <div class="panel-box">
-            <h5 class="fw-bold mb-3">📅 Jadwal Belajar Mingguan — PTIK 5D</h5>
-            <div class="table-responsive">
-              <table class="table align-middle mb-0 small">
-                <thead>
-                  <tr class="text-muted">
-                    <th>Hari</th>
-                    <th>Kelas</th>
-                    <th>Mata Pelajaran</th>
-                    <th>Waktu</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="badge bg-primary">Senin</span></td>
-                    <td>PTIK 5D</td>
-                    <td class="fw-semibold">Bahasa Pemrograman III (PHP/MySQL)</td>
-                    <td>08:00 - 10:30 WIB</td>
-                  </tr>
-                  <tr>
-                    <td><span class="badge bg-info text-dark">Rabu</span></td>
-                    <td>PTIK 5D</td>
-                    <td class="fw-semibold">Basis Data & Pengembangan Web</td>
-                    <td>10:30 - 12:00 WIB</td>
-                  </tr>
-                  <tr>
-                    <td><span class="badge bg-secondary">Kamis</span></td>
-                    <td>PTIK 5D</td>
-                    <td class="fw-semibold">Rekayasa Perangkat Lunak & UI/UX</td>
-                    <td>13:30 - 15:10 WIB</td>
-                  </tr>
-                  <tr>
-                    <td><span class="badge bg-success">Jumat</span></td>
-                    <td>PTIK 5D</td>
-                    <td class="fw-semibold">Praktikum Proyek E-Materi & Presentasi</td>
-                    <td>09:00 - 11:00 WIB</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="panel-box mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 mb-2">📅 Agenda Perkuliahan & Praktikum</span>
+                <h3 class="fw-bold mb-1">Jadwal Belajar Mingguan</h3>
+                <div class="text-muted small">Pantau jadwal kelas, ruang praktikum, dan sesi belajar mandiri secara teratur.</div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 no-print" id="filterHariGroup">
+                <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold" data-hari="Semua" onclick="filterJadwal('Semua', this)">Semua Hari</button>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-hari="Senin" onclick="filterJadwal('Senin', this)">Senin</button>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-hari="Rabu" onclick="filterJadwal('Rabu', this)">Rabu</button>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-hari="Kamis" onclick="filterJadwal('Kamis', this)">Kamis</button>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-hari="Jumat" onclick="filterJadwal('Jumat', this)">Jumat</button>
+              </div>
             </div>
           </div>
+
+          <div id="listJadwalContainer" class="d-flex flex-column gap-3"></div>
         </div>
       </main>
     </div>
@@ -670,9 +646,8 @@
         item.classList.toggle('nav-pill-active', isTarget);
         item.classList.toggle('text-dark', !isTarget);
       });
-
-      tabSections.forEach((section) => {
-        section.classList.toggle('d-none', section.id !== targetId);
+      tabSections.forEach((sec) => {
+        sec.classList.toggle('d-none', sec.id !== targetId);
       });
     }
 
@@ -683,169 +658,329 @@
       });
     });
 
-    function cekSemuaKuis() {
-      const daftarSoal = ['kuis1', 'kuis2', 'kuis3', 'kuis4', 'kuis5'];
-      let benar = 0;
-      let terjawab = 0;
+    function toggleBox(id) {
+      document.getElementById(id).classList.toggle('d-none');
+    }
 
-      daftarSoal.forEach((namaSoal) => {
-        const terpilih = document.querySelector(`input[name="${namaSoal}"]:checked`);
-        if (terpilih) {
-          terjawab++;
-          if (terpilih.value === 'benar') {
-            benar++;
-          }
+    function tandaiSelesaiBadge(btn) {
+      const span = document.createElement('span');
+      span.className = 'badge bg-success rounded-pill px-3 py-2';
+      span.textContent = 'Selesai';
+      btn.replaceWith(span);
+    }
+
+    // --- DATA MATA PELAJARAN ---
+    let dataMapel = [
+      { kode: 'PTIK501', nama: 'Bahasa Pemrograman III (PHP/MySQL)', dosen: 'Ahmad Zaki, M.Kom', jml: 2, theme: 'strip-blue', pill: 'bg-primary' },
+      { kode: 'PTIK502', nama: 'Basis Data & Pengembangan Web', dosen: 'Ahmad Zaki, M.Kom', jml: 2, theme: 'strip-green', pill: 'bg-success' },
+      { kode: 'PTIK - D', nama: 'BAHASA PEMOGRAMAN', dosen: 'Ahmad Zaki, M.Kom', jml: 0, theme: 'strip-yellow', pill: 'bg-warning text-dark' }
+    ];
+
+    function renderMapel() {
+      const q = (document.getElementById('cariMapelInput')?.value || '').toLowerCase().trim();
+      const container = document.getElementById('listMapelContainer');
+      const filtered = dataMapel.filter((m) =>
+        m.kode.toLowerCase().includes(q) || m.nama.toLowerCase().includes(q) || m.dosen.toLowerCase().includes(q)
+      );
+
+      document.getElementById('dashTotalMapel').textContent = dataMapel.length;
+
+      container.innerHTML = filtered.map((m, idx) => `
+        <div class="row-strip ${m.theme} d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <span class="num-badge">${idx + 1}</span>
+            <span class="badge ${m.pill} rounded-pill px-3 py-2">${m.kode}</span>
+            <div class="title-bar fw-bold">${m.nama}</div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="bg-white border rounded-3 px-3 py-1 small text-muted">📘 ${m.dosen}</div>
+            <span class="badge bg-white text-primary border rounded-pill px-3 py-2">📄 ${m.jml} Materi</span>
+            <button type="button" class="btn btn-outline-warning btn-sm rounded-3 no-print" onclick="editMapel(${idx})" title="Edit">✏️</button>
+            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 no-print" onclick="hapusMapel(${idx})" title="Hapus">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function tambahMapel() {
+      const kode = document.getElementById('mapelKodeInput').value.trim() || 'PTIK504';
+      const nama = document.getElementById('mapelNamaInput').value.trim();
+      const dosen = document.getElementById('mapelDosenInput').value.trim() || 'Ahmad Zaki, M.Kom';
+      const jml = parseInt(document.getElementById('mapelJmlInput').value, 10) || 0;
+      if (!nama) return;
+      const themes = ['strip-blue', 'strip-green', 'strip-yellow', 'strip-purple'];
+      const pills = ['bg-primary', 'bg-success', 'bg-warning text-dark', 'bg-info text-dark'];
+      const i = dataMapel.length % themes.length;
+      dataMapel.push({ kode, nama, dosen, jml, theme: themes[i], pill: pills[i] });
+      document.getElementById('mapelKodeInput').value = '';
+      document.getElementById('mapelNamaInput').value = '';
+      renderMapel();
+    }
+
+    function editMapel(idx) {
+      const baru = prompt('Ubah nama mata pelajaran:', dataMapel[idx].nama);
+      if (baru && baru.trim()) {
+        dataMapel[idx].nama = baru.trim();
+        renderMapel();
+      }
+    }
+
+    function hapusMapel(idx) {
+      dataMapel.splice(idx, 1);
+      renderMapel();
+    }
+
+    function resetCariMapel() {
+      document.getElementById('cariMapelInput').value = '';
+      renderMapel();
+    }
+
+    // --- DATA KELOLA MATERI ---
+    let dataMateri = [
+      {
+        judul: 'Pengenalan Arsitektur MVC & Routing Laravel',
+        desc: 'Materi konsep Model, View, Controller, serta pengaturan rute dan middleware.',
+        mapel: 'Bahasa Pemrograman III (PHP/MySQL)',
+        kat: 'Teori',
+        theme: 'strip-blue',
+        badge: 'bg-primary-subtle text-primary'
+      },
+      {
+        judul: 'Modul Praktikum CRUD, Upload File & DomPDF',
+        desc: 'Panduan praktik membuat CRUD, validasi upload dokumen, dan cetak laporan PDF.',
+        mapel: 'Bahasa Pemrograman III (PHP/MySQL)',
+        kat: 'Praktikum',
+        theme: 'strip-green',
+        badge: 'bg-primary-subtle text-primary'
+      },
+      {
+        judul: 'Relasi Tabel Database & Migration',
+        desc: 'Perancangan relasi antar tabel, foreign key, dan skema migrasi database.',
+        mapel: 'Basis Data & Pengembangan Web',
+        kat: 'Teori',
+        theme: 'strip-yellow',
+        badge: 'bg-primary-subtle text-primary'
+      }
+    ];
+
+    function renderMateri() {
+      const cari = (document.getElementById('cariMateriInput')?.value || '').toLowerCase().trim();
+      const kat = document.getElementById('filterKatMateri')?.value || 'Semua';
+      const mapel = document.getElementById('filterMapelMateri')?.value || 'Semua';
+      const container = document.getElementById('listMateriContainer');
+
+      const filtered = dataMateri.filter((item) => {
+        const okCari = item.judul.toLowerCase().includes(cari) || item.desc.toLowerCase().includes(cari);
+        const okKat = kat === 'Semua' || item.kat === kat;
+        const okMapel = mapel === 'Semua' || item.mapel === mapel;
+        return okCari && okKat && okMapel;
+      });
+
+      document.getElementById('dashTotalMateri').textContent = dataMateri.length + 1;
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <div class="row-strip ${item.theme} d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-start gap-3">
+            <span class="num-badge mt-1">${idx + 1}</span>
+            <div class="title-bar">
+              <div class="fw-bold">${item.judul}</div>
+              <div class="small text-muted">${item.desc}</div>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="bg-white border rounded-3 px-3 py-1 small text-muted">📘 ${item.mapel}</div>
+            <span class="badge ${item.badge} rounded-pill px-3 py-2">${item.kat}</span>
+            <button type="button" class="btn btn-outline-primary btn-sm rounded-3 no-print" onclick="bukaFileDemo('${item.judul}')">↗ Buka File</button>
+            <button type="button" class="btn btn-outline-warning btn-sm rounded-3 no-print" onclick="editMateri(${idx})" title="Edit">✏️</button>
+            <button type="button" class="btn btn-outline-danger btn-sm rounded-3 no-print" onclick="hapusMateri(${idx})" title="Hapus">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function tambahMateri() {
+      const judul = document.getElementById('materiJudulInput').value.trim();
+      const desc = document.getElementById('materiDescInput').value.trim() || 'Dokumen bahan ajar kelas PTIK 5D.';
+      const mapel = document.getElementById('materiMapelSelect').value;
+      const kat = document.getElementById('materiKatSelect').value;
+      if (!judul) return;
+      const themes = ['strip-blue', 'strip-green', 'strip-yellow', 'strip-purple'];
+      dataMateri.push({
+        judul,
+        desc,
+        mapel,
+        kat,
+        theme: themes[dataMateri.length % themes.length],
+        badge: kat === 'Praktikum' ? 'bg-success-subtle text-success' : 'bg-primary-subtle text-primary'
+      });
+      document.getElementById('materiJudulInput').value = '';
+      document.getElementById('materiDescInput').value = '';
+      renderMateri();
+    }
+
+    function bukaFileDemo(judul) {
+      alert(`Pratinjau Dokumen: "${judul}"\nStatus: Siap dibaca/diunduh pada modul pembelajaran.`);
+    }
+
+    function editMateri(idx) {
+      const baru = prompt('Ubah judul materi:', dataMateri[idx].judul);
+      if (baru && baru.trim()) {
+        dataMateri[idx].judul = baru.trim();
+        renderMateri();
+      }
+    }
+
+    function hapusMateri(idx) {
+      dataMateri.splice(idx, 1);
+      renderMateri();
+    }
+
+    function resetFilterMateri() {
+      document.getElementById('cariMateriInput').value = '';
+      document.getElementById('filterKatMateri').value = 'Semua';
+      document.getElementById('filterMapelMateri').value = 'Semua';
+      renderMateri();
+    }
+
+    // --- DATA KUIS (5 SOAL) ---
+    const bankKuis = [
+      {
+        tanya: '1. Komponen pada Laravel yang bertugas menjembatani logika antara View dan Model adalah...',
+        opsi: ['A. Migration', 'B. Controller', 'C. Seeder'],
+        kunci: 1,
+        bahasan: 'Controller menangani request dan menghubungkan Model (data) dengan View (tampilan).'
+      },
+      {
+        tanya: '2. Perintah Artisan yang digunakan untuk membuat shortcut folder penyimpanan agar file upload di storage/app/public bisa diakses di browser adalah...',
+        opsi: ['A. php artisan storage:link', 'B. php artisan db:seed', 'C. php artisan route:list'],
+        kunci: 0,
+        bahasan: 'php artisan storage:link membuat symbolic link dari storage/app/public ke public/storage.'
+      },
+      {
+        tanya: '3. Method relasi Eloquent yang tepat pada model Materi untuk mengarah ke satu MataPelajaran adalah...',
+        opsi: ['A. belongsTo()', 'B. hasMany()', 'C. attach()'],
+        kunci: 0,
+        bahasan: 'Relasi anak ke induk menggunakan belongsTo(), sedangkan induk ke banyak anak menggunakan hasMany().'
+      },
+      {
+        tanya: '4. File utama di Laravel untuk mendaftarkan rute halaman web (seperti /dashboard atau /materi) adalah...',
+        opsi: ['A. routes/web.php', 'B. config/app.php', 'C. composer.json'],
+        kunci: 0,
+        bahasan: 'Rute halaman web standar didefinisikan di dalam file routes/web.php.'
+      },
+      {
+        tanya: '5. Alasan utama GitHub Pages tidak menjalankan query MySQL langsung adalah...',
+        opsi: ['A. GitHub Pages hanya melayani file statis (HTML/CSS/JS) tanpa server PHP/MySQL', 'B. GitHub Pages hanya mendukung database SQLite', 'C. File HTML di GitHub Pages dibatasi 5 KB'],
+        kunci: 0,
+        bahasan: 'GitHub Pages adalah static site hosting sehingga kode PHP/Laravel dan koneksi MySQL tidak dieksekusi di sisi server GitHub.'
+      }
+    ];
+
+    function renderKuis() {
+      const container = document.getElementById('soalKuisContainer');
+      container.innerHTML = bankKuis.map((s, qIdx) => `
+        <div class="border rounded-4 p-3">
+          <div class="fw-bold small mb-2">${s.tanya}</div>
+          ${s.opsi.map((teksOpsi, oIdx) => `
+            <div class="form-check small mb-1">
+              <input class="form-check-input" type="radio" name="soal_${qIdx}" id="s_${qIdx}_${oIdx}" value="${oIdx}">
+              <label class="form-check-label" for="s_${qIdx}_${oIdx}">${teksOpsi}</label>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function cekHasilKuis() {
+      let benar = 0;
+      bankKuis.forEach((s, qIdx) => {
+        const pilih = document.querySelector(`input[name="soal_${qIdx}"]:checked`);
+        if (pilih && parseInt(pilih.value, 10) === s.kunci) {
+          benar++;
         }
       });
+      document.getElementById('statusSkorKuis').textContent = `Skor Anda: ${benar} dari ${bankKuis.length} soal benar`;
+      const box = document.getElementById('pembahasanKuisBox');
+      box.classList.remove('d-none');
+      box.innerHTML = `<div class="fw-bold mb-1">Hasil: ${benar}/${bankKuis.length}</div>` +
+        bankKuis.map((s) => `<div class="mb-1">• <strong>${s.opsi[s.kunci]}</strong> — ${s.bahasan}</div>`).join('');
+    }
 
-      const hasil = document.getElementById('hasilKuis');
-      const badge = document.getElementById('skorKuisBadge');
-      badge.textContent = `Skor Kuis: ${benar} / ${daftarSoal.length}`;
-
-      if (terjawab < daftarSoal.length) {
-        hasil.className = 'small mt-3 fw-semibold text-warning-emphasis';
-        hasil.textContent = `Kamu baru menjawab ${terjawab} dari ${daftarSoal.length} soal. Skor sementara: ${benar}/${daftarSoal.length}.`;
-        return;
-      }
-
-      if (benar === daftarSoal.length) {
-        hasil.className = 'small mt-3 fw-semibold text-success';
-        hasil.textContent = `Mantap! Semua jawaban benar (${benar}/${daftarSoal.length}).`;
-      } else {
-        hasil.className = 'small mt-3 fw-semibold text-primary';
-        hasil.textContent = `Hasil kuis: ${benar} benar dari ${daftarSoal.length} soal. Silakan periksa kembali opsi yang belum tepat.`;
+    function toggleKunciJawaban() {
+      const box = document.getElementById('pembahasanKuisBox');
+      box.classList.toggle('d-none');
+      if (!box.classList.contains('d-none') && !box.innerHTML.trim()) {
+        box.innerHTML = '<div class="fw-bold mb-1">Kunci Jawaban & Pembahasan:</div>' +
+          bankKuis.map((s) => `<div class="mb-1">• <strong>${s.opsi[s.kunci]}</strong> — ${s.bahasan}</div>`).join('');
       }
     }
 
-    function resetKuis() {
-      ['kuis1', 'kuis2', 'kuis3', 'kuis4', 'kuis5'].forEach((namaSoal) => {
-        document.querySelectorAll(`input[name="${namaSoal}"]`).forEach((radio) => {
-          radio.checked = false;
-        });
+    function resetKuisSoal() {
+      bankKuis.forEach((_, qIdx) => {
+        document.querySelectorAll(`input[name="soal_${qIdx}"]`).forEach((r) => { r.checked = false; });
       });
-      document.getElementById('skorKuisBadge').textContent = 'Skor Kuis: 0 / 5';
-      document.getElementById('hasilKuis').textContent = '';
+      document.getElementById('statusSkorKuis').textContent = 'Pilih jawaban lalu klik Cek Hasil Kuis';
+      document.getElementById('pembahasanKuisBox').classList.add('d-none');
     }
 
-    function tandaiTugasSelesai(tombol) {
-      const badge = document.createElement('span');
-      badge.className = 'badge bg-success rounded-pill';
-      badge.textContent = 'Selesai';
-      tombol.replaceWith(badge);
+    function switchSubKuis(mode) {
+      const isKuis = mode === 'kuis';
+      document.getElementById('subKuisPanel').classList.toggle('d-none', !isKuis);
+      document.getElementById('subTugasPanel').classList.toggle('d-none', isKuis);
+      document.getElementById('btnSubKuis').className = isKuis
+        ? 'btn btn-primary rounded-3 px-3 py-2 fw-semibold'
+        : 'btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold';
+      document.getElementById('btnSubTugas').className = !isKuis
+        ? 'btn btn-primary rounded-3 px-3 py-2 fw-semibold'
+        : 'btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold';
     }
 
-    let kategoriMateriAktif = 'Semua';
+    // --- DATA JADWAL BELAJAR ---
+    const dataJadwal = [
+      { no: 1, hari: 'Senin', kelas: 'PTIK 5D', mapel: 'Bahasa Pemrograman III (PHP/MySQL)', info: 'Ahmad Zaki, M.Kom • Lab Komputer 1', jam: '08:00 - 10:30', theme: 'strip-blue', badge: 'bg-primary' },
+      { no: 2, hari: 'Rabu', kelas: 'PTIK 5D', mapel: 'Basis Data & Pengembangan Web', info: 'Ahmad Zaki, M.Kom • Lab Basis Data', jam: '10:30 - 12:00', theme: 'strip-green', badge: 'bg-info text-dark' },
+      { no: 3, hari: 'Kamis', kelas: 'PTIK 5D', mapel: 'Rekayasa Perangkat Lunak & UI/UX', info: 'Ahmad Zaki, M.Kom • Ruang Teori B2', jam: '13:30 - 15:10', theme: 'strip-yellow', badge: 'bg-purple' , styleBadge: 'background:#7c3aed;color:#fff;' },
+      { no: 4, hari: 'Jumat', kelas: 'PTIK 5D', mapel: 'Praktikum Proyek E-Materi & Presentasi', info: 'Ahmad Zaki, M.Kom • Lab Multimedia', jam: '09:00 - 11:00', theme: 'strip-purple', badge: 'bg-success' }
+    ];
 
-    function toggleFormMateri() {
-      document.getElementById('formTambahMateriBox').classList.toggle('d-none');
-    }
-
-    function pilihKategoriMateri(kategori, tombol) {
-      kategoriMateriAktif = kategori;
-      document.querySelectorAll('.filter-kat-btn').forEach((btn) => {
-        btn.classList.remove('btn-dark');
-        btn.classList.add('btn-outline-dark');
+    function filterJadwal(hariPilihan, btn) {
+      document.querySelectorAll('#filterHariGroup button').forEach((b) => {
+        b.classList.remove('btn-dark');
+        b.classList.add('btn-outline-primary');
       });
-      if (tombol) {
-        tombol.classList.remove('btn-outline-dark');
-        tombol.classList.add('btn-dark');
-      }
-      filterMateri();
-    }
-
-    function filterMateri() {
-      const keyword = (document.getElementById('cariMateriInput').value || '').toLowerCase().trim();
-      const barisList = document.querySelectorAll('#tbodyMateri tr');
-
-      barisList.forEach((tr) => {
-        const teks = tr.textContent.toLowerCase();
-        const kat = tr.getAttribute('data-kategori');
-        const cocokKat = kategoriMateriAktif === 'Semua' || kat === kategoriMateriAktif;
-        const cocokCari = teks.includes(keyword);
-        tr.classList.toggle('d-none', !(cocokKat && cocokCari));
-      });
-    }
-
-    function simpanMateriBaru() {
-      const judulInput = document.getElementById('inputJudulMateri');
-      const mapel = document.getElementById('inputMapelMateri').value;
-      const kategori = document.getElementById('inputKategoriMateri').value;
-      const judul = judulInput.value.trim();
-
-      if (!judul) {
-        judulInput.focus();
-        return;
+      if (btn) {
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-dark');
       }
 
-      const badgeClass =
-        kategori === 'Teori'
-          ? 'bg-primary-subtle text-primary'
-          : kategori === 'Praktikum'
-          ? 'bg-secondary-subtle text-dark'
-          : 'bg-success-subtle text-success';
+      const container = document.getElementById('listJadwalContainer');
+      const items = hariPilihan === 'Semua' ? dataJadwal : dataJadwal.filter((j) => j.hari === hariPilihan);
 
-      const tbody = document.getElementById('tbodyMateri');
-      const tr = document.createElement('tr');
-      tr.setAttribute('data-kategori', kategori);
-      tr.setAttribute('data-ringkasan', `Materi ${kategori.toLowerCase()} untuk mata pelajaran ${mapel}: ${judul}.`);
-      tr.innerHTML = `
-        <td class="fw-semibold">${judul}</td>
-        <td>${mapel}</td>
-        <td><span class="badge ${badgeClass} rounded-pill">${kategori}</span></td>
-        <td>
-          <div class="d-flex justify-content-between small mb-1">
-            <span class="fw-semibold text-primary label-persen">25%</span>
+      container.innerHTML = items.map((j) => `
+        <div class="row-strip ${j.theme} d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <span class="num-badge">${j.no}</span>
+            <span class="badge ${j.badge} rounded-pill px-3 py-2" style="${j.styleBadge || ''}">📅 ${j.hari}</span>
+            <span class="badge bg-white text-primary border rounded-pill px-3 py-2 fw-bold">${j.kelas}</span>
+            <div class="title-bar fw-bold">${j.mapel}</div>
           </div>
-          <div class="progress" style="height: 6px;">
-            <div class="progress-bar bg-primary bar-persen" style="width: 25%;"></div>
+          <div class="d-flex align-items-center gap-4">
+            <div class="bg-white border rounded-3 px-3 py-1 small text-muted">📘 ${j.info}</div>
+            <div class="text-end lh-sm">
+              <div class="fw-bold small text-primary">🕒 ${j.jam}</div>
+              <div class="small text-muted">WIB</div>
+            </div>
           </div>
-        </td>
-        <td class="text-end text-nowrap">
-          <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
-          <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
-        </td>
-      `;
-
-      tbody.appendChild(tr);
-      judulInput.value = '';
-      filterMateri();
+        </div>
+      `).join('');
     }
 
-    function bukaRingkasanMateri(tombol) {
-      const tr = tombol.closest('tr');
-      const judul = tr.children[0].textContent.trim();
-      const ringkasan = tr.getAttribute('data-ringkasan') || 'Ringkasan modul tersedia untuk dipelajari.';
-      document.getElementById('judulRingkasanAktif').textContent = `📘 ${judul}`;
-      document.getElementById('isiRingkasanAktif').textContent = ringkasan;
-      document.getElementById('boxRingkasanMateri').classList.remove('d-none');
-    }
-
-    function selesaikanMateri(tombol) {
-      const tr = tombol.closest('tr');
-      const labelPersen = tr.querySelector('.label-persen');
-      const barPersen = tr.querySelector('.bar-persen');
-      if (labelPersen) {
-        labelPersen.textContent = '100%';
-        labelPersen.className = 'fw-semibold text-success label-persen';
-      }
-      if (barPersen) {
-        barPersen.style.width = '100%';
-        barPersen.className = 'progress-bar bg-success bar-persen';
-      }
-      tombol.textContent = 'Selesai ✓';
-      tombol.classList.remove('btn-outline-success');
-      tombol.classList.add('btn-success', 'text-white');
-    }
-
+    // --- CHART DASHBOARD ---
     const ctx = document.getElementById('belajarChart').getContext('2d');
     new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: [
-          'BAHASA PEMOGRAMAN',
-          'Bahasa Pemrograman III (PHP/MySQL)',
-          'Basis Data & Pengembangan Web'
-        ],
+        labels: ['BAHASA PEMOGRAMAN', 'Bahasa Pemrograman III (PHP/MySQL)', 'Basis Data & Pengembangan Web'],
         datasets: [
           {
             label: 'Teori / Modul',
@@ -863,11 +998,15 @@
       },
       options: {
         responsive: true,
-        scales: {
-          y: { beginAtZero: true, max: 2.2 }
-        }
+        scales: { y: { beginAtZero: true, max: 2.2 } }
       }
     });
+
+    // Inisialisasi awal
+    renderMapel();
+    renderMateri();
+    renderKuis();
+    filterJadwal('Semua', document.querySelector('#filterHariGroup button[data-hari="Semua"]'));
   </script>
 </body>
 </html>
