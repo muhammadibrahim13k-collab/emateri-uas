@@ -258,42 +258,140 @@
 
         <!-- 3. TAB KELOLA MATERI -->
         <div id="tab-materi" class="tab-section d-none">
-          <div class="panel-box">
+          <div class="panel-box mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-              <h5 class="fw-bold mb-0">🗂️ Kelola Materi & Dokumen</h5>
-              <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="tambahMateriDemo()">+ Tambah Materi Demo</button>
+              <div>
+                <h5 class="fw-bold mb-0">🗂️ Kelola Materi & Dokumen Belajar</h5>
+                <div class="small text-muted">Cari modul, saring berdasarkan kategori, baca ringkasan, atau tambahkan materi baru.</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm rounded-3 px-3" onclick="toggleFormMateri()">
+                + Tambah Materi
+              </button>
             </div>
+
+            <!-- Form Tambah Materi (Bisa Ditutup/Buka) -->
+            <div id="formTambahMateriBox" class="border rounded-4 p-3 bg-light mb-4 d-none">
+              <div class="fw-bold small mb-2">Tambah Materi / Modul Baru</div>
+              <div class="row g-2">
+                <div class="col-12 col-md-5">
+                  <input type="text" id="inputJudulMateri" class="form-control form-control-sm" placeholder="Contoh: Modul Laravel Eloquent & Blade">
+                </div>
+                <div class="col-12 col-md-4">
+                  <select id="inputMapelMateri" class="form-select form-select-sm">
+                    <option value="Bahasa Pemrograman III (PHP/MySQL)">Bahasa Pemrograman III (PHP/MySQL)</option>
+                    <option value="Basis Data & Pengembangan Web">Basis Data & Pengembangan Web</option>
+                    <option value="Bahasa Pemrograman">Bahasa Pemrograman</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <select id="inputKategoriMateri" class="form-select form-select-sm">
+                    <option value="Teori">Teori</option>
+                    <option value="Praktikum">Praktikum</option>
+                    <option value="Tugas">Tugas</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-1 d-grid">
+                  <button type="button" class="btn btn-success btn-sm" onclick="simpanMateriBaru()">Simpan</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter & Pencarian -->
+            <div class="row g-2 mb-3 align-items-center">
+              <div class="col-12 col-md-6">
+                <input
+                  type="text"
+                  id="cariMateriInput"
+                  class="form-control form-control-sm rounded-3"
+                  placeholder="🔍 Cari judul materi atau mata pelajaran..."
+                  oninput="filterMateri()"
+                >
+              </div>
+              <div class="col-12 col-md-6 d-flex flex-wrap gap-1 justify-content-md-end">
+                <button type="button" class="btn btn-dark btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Semua" onclick="pilihKategoriMateri('Semua', this)">Semua</button>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Teori" onclick="pilihKategoriMateri('Teori', this)">Teori</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Praktikum" onclick="pilihKategoriMateri('Praktikum', this)">Praktikum</button>
+                <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3 filter-kat-btn" data-kat="Tugas" onclick="pilihKategoriMateri('Tugas', this)">Tugas</button>
+              </div>
+            </div>
+
+            <!-- Tabel Materi -->
             <div class="table-responsive">
-              <table class="table align-middle" id="tabelMateri">
+              <table class="table align-middle mb-0" id="tabelMateri">
                 <thead>
-                  <tr class="text-muted small">
+                  <tr class="text-muted small border-bottom">
                     <th>Judul Materi</th>
                     <th>Mata Pelajaran</th>
                     <th>Kategori</th>
-                    <th>Status</th>
+                    <th style="min-width: 140px;">Progress</th>
+                    <th class="text-end">Aksi</th>
                   </tr>
                 </thead>
-                <tbody class="small">
-                  <tr>
+                <tbody class="small" id="tbodyMateri">
+                  <tr data-kategori="Teori" data-ringkasan="Mempelajari alur request dari routes/web.php menuju Controller dan Blade View pada framework Laravel.">
                     <td class="fw-semibold">Pengenalan Arsitektur MVC & Routing Laravel</td>
                     <td>Bahasa Pemrograman III (PHP/MySQL)</td>
-                    <td><span class="badge bg-primary-subtle text-primary">Teori</span></td>
-                    <td><span class="badge bg-success">80% Selesai</span></td>
+                    <td><span class="badge bg-primary-subtle text-primary rounded-pill">Teori</span></td>
+                    <td>
+                      <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-primary label-persen">80%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-primary bar-persen" style="width: 80%;"></div>
+                      </div>
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
+                      <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
+                    </td>
                   </tr>
-                  <tr>
+
+                  <tr data-kategori="Praktikum" data-ringkasan="Praktik membuat operasi Create, Read, Update, Delete (CRUD), unggah file, dan ekspor laporan PDF menggunakan PHP/MySQL.">
                     <td class="fw-semibold">Modul Praktikum CRUD, Upload File & DomPDF</td>
                     <td>Bahasa Pemrograman III (PHP/MySQL)</td>
-                    <td><span class="badge bg-purple-subtle text-dark border">Praktikum</span></td>
-                    <td><span class="badge bg-warning text-dark">65% Selesai</span></td>
+                    <td><span class="badge text-white rounded-pill" style="background-color: #7c3aed;">Praktikum</span></td>
+                    <td>
+                      <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-primary label-persen">65%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bar-persen" style="width: 65%; background-color: #7c3aed;"></div>
+                      </div>
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
+                      <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
+                    </td>
                   </tr>
-                  <tr>
+
+                  <tr data-kategori="Teori" data-ringkasan="Membahas perancangan relasi antar tabel (one-to-many, many-to-many) serta penulisan query SQL yang rapi.">
                     <td class="fw-semibold">Relasi Tabel Database & Query SQL</td>
                     <td>Basis Data & Pengembangan Web</td>
-                    <td><span class="badge bg-info-subtle text-dark">Teori</span></td>
-                    <td><span class="badge bg-success">70% Selesai</span></td>
+                    <td><span class="badge bg-info-subtle text-dark rounded-pill">Teori</span></td>
+                    <td>
+                      <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-primary label-persen">70%</span>
+                      </div>
+                      <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-info bar-persen" style="width: 70%;"></div>
+                      </div>
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
+                      <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
+                    </td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+            <!-- Panel Ringkasan Materi Terpilih -->
+            <div id="boxRingkasanMateri" class="border rounded-4 p-3 mt-3 bg-primary-subtle bg-opacity-25 d-none">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong id="judulRingkasanAktif" class="small text-primary">Ringkasan Materi</strong>
+                <button type="button" class="btn-close btn-sm" aria-label="Tutup" onclick="document.getElementById('boxRingkasanMateri').classList.add('d-none')"></button>
+              </div>
+              <p id="isiRingkasanAktif" class="small text-dark mb-0"></p>
             </div>
           </div>
         </div>
@@ -636,16 +734,107 @@
       tombol.replaceWith(badge);
     }
 
-    function tambahMateriDemo() {
-      const tbody = document.querySelector('#tabelMateri tbody');
-      const barisBaru = document.createElement('tr');
-      barisBaru.innerHTML = `
-        <td class="fw-semibold">Modul Tambahan Praktikum E-Materi</td>
-        <td>Bahasa Pemrograman III (PHP/MySQL)</td>
-        <td><span class="badge bg-success-subtle text-success">Tugas</span></td>
-        <td><span class="badge bg-primary">Baru Ditambahkan</span></td>
+    let kategoriMateriAktif = 'Semua';
+
+    function toggleFormMateri() {
+      document.getElementById('formTambahMateriBox').classList.toggle('d-none');
+    }
+
+    function pilihKategoriMateri(kategori, tombol) {
+      kategoriMateriAktif = kategori;
+      document.querySelectorAll('.filter-kat-btn').forEach((btn) => {
+        btn.classList.remove('btn-dark');
+        btn.classList.add('btn-outline-dark');
+      });
+      if (tombol) {
+        tombol.classList.remove('btn-outline-dark');
+        tombol.classList.add('btn-dark');
+      }
+      filterMateri();
+    }
+
+    function filterMateri() {
+      const keyword = (document.getElementById('cariMateriInput').value || '').toLowerCase().trim();
+      const barisList = document.querySelectorAll('#tbodyMateri tr');
+
+      barisList.forEach((tr) => {
+        const teks = tr.textContent.toLowerCase();
+        const kat = tr.getAttribute('data-kategori');
+        const cocokKat = kategoriMateriAktif === 'Semua' || kat === kategoriMateriAktif;
+        const cocokCari = teks.includes(keyword);
+        tr.classList.toggle('d-none', !(cocokKat && cocokCari));
+      });
+    }
+
+    function simpanMateriBaru() {
+      const judulInput = document.getElementById('inputJudulMateri');
+      const mapel = document.getElementById('inputMapelMateri').value;
+      const kategori = document.getElementById('inputKategoriMateri').value;
+      const judul = judulInput.value.trim();
+
+      if (!judul) {
+        judulInput.focus();
+        return;
+      }
+
+      const badgeClass =
+        kategori === 'Teori'
+          ? 'bg-primary-subtle text-primary'
+          : kategori === 'Praktikum'
+          ? 'bg-secondary-subtle text-dark'
+          : 'bg-success-subtle text-success';
+
+      const tbody = document.getElementById('tbodyMateri');
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-kategori', kategori);
+      tr.setAttribute('data-ringkasan', `Materi ${kategori.toLowerCase()} untuk mata pelajaran ${mapel}: ${judul}.`);
+      tr.innerHTML = `
+        <td class="fw-semibold">${judul}</td>
+        <td>${mapel}</td>
+        <td><span class="badge ${badgeClass} rounded-pill">${kategori}</span></td>
+        <td>
+          <div class="d-flex justify-content-between small mb-1">
+            <span class="fw-semibold text-primary label-persen">25%</span>
+          </div>
+          <div class="progress" style="height: 6px;">
+            <div class="progress-bar bg-primary bar-persen" style="width: 25%;"></div>
+          </div>
+        </td>
+        <td class="text-end text-nowrap">
+          <button type="button" class="btn btn-outline-dark btn-sm rounded-3 py-1 px-2" onclick="bukaRingkasanMateri(this)">Ringkasan</button>
+          <button type="button" class="btn btn-outline-success btn-sm rounded-3 py-1 px-2" onclick="selesaikanMateri(this)">Selesai</button>
+        </td>
       `;
-      tbody.appendChild(barisBaru);
+
+      tbody.appendChild(tr);
+      judulInput.value = '';
+      filterMateri();
+    }
+
+    function bukaRingkasanMateri(tombol) {
+      const tr = tombol.closest('tr');
+      const judul = tr.children[0].textContent.trim();
+      const ringkasan = tr.getAttribute('data-ringkasan') || 'Ringkasan modul tersedia untuk dipelajari.';
+      document.getElementById('judulRingkasanAktif').textContent = `📘 ${judul}`;
+      document.getElementById('isiRingkasanAktif').textContent = ringkasan;
+      document.getElementById('boxRingkasanMateri').classList.remove('d-none');
+    }
+
+    function selesaikanMateri(tombol) {
+      const tr = tombol.closest('tr');
+      const labelPersen = tr.querySelector('.label-persen');
+      const barPersen = tr.querySelector('.bar-persen');
+      if (labelPersen) {
+        labelPersen.textContent = '100%';
+        labelPersen.className = 'fw-semibold text-success label-persen';
+      }
+      if (barPersen) {
+        barPersen.style.width = '100%';
+        barPersen.className = 'progress-bar bg-success bar-persen';
+      }
+      tombol.textContent = 'Selesai ✓';
+      tombol.classList.remove('btn-outline-success');
+      tombol.classList.add('btn-success', 'text-white');
     }
 
     const ctx = document.getElementById('belajarChart').getContext('2d');
