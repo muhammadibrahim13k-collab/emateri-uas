@@ -50,24 +50,24 @@
           <h4 class="fw-bold text-primary mb-1">📘 E-Materi.</h4>
           <div class="small text-muted mb-4">Student-Friendly Navigation</div>
 
-          <ul class="nav flex-column gap-2 small">
+          <ul class="nav flex-column gap-2 small" id="sidebarMenu">
             <li class="nav-item">
-              <a class="nav-link nav-pill-active px-3 py-2" href="dashboard.html">🎛️ Dashboard</a>
+              <a class="nav-link nav-pill-active px-3 py-2" href="#" data-tab="tab-dashboard">🎛️ Dashboard</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-dark px-3 py-2" href="#materi">📖 Mata Pelajaran</a>
+              <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-mapel">📖 Mata Pelajaran</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-dark px-3 py-2" href="#materi">🗂️ Kelola Materi</a>
+              <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-materi">🗂️ Kelola Materi</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-dark px-3 py-2" href="#materi">✅ Tugas & Kuis <span class="badge bg-primary ms-1">Baru</span></a>
+              <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-kuis">✅ Tugas & Kuis <span class="badge bg-primary ms-1">Baru</span></a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-dark px-3 py-2" href="#materi">🏅 Sertifikat & Prestasi</a>
+              <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-sertifikat">🏅 Sertifikat & Prestasi</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link text-dark px-3 py-2" href="#materi">📅 Jadwal Belajar</a>
+              <a class="nav-link text-dark px-3 py-2" href="#" data-tab="tab-jadwal">📅 Jadwal Belajar</a>
             </li>
           </ul>
         </div>
@@ -93,89 +93,257 @@
           </div>
         </div>
 
-        <!-- 4 Stat Cards -->
-        <div class="row g-3 mb-4">
-          <div class="col-6 col-xl-3">
-            <div class="card stat-card card-blue p-3 h-100">
-              <div class="small fw-semibold text-muted">Total Mata Pelajaran</div>
-              <div class="fs-2 fw-bold text-primary my-1">3</div>
-              <div class="small text-muted">1 Baru ditambahkan minggu ini</div>
-            </div>
-          </div>
-          <div class="col-6 col-xl-3">
-            <div class="card stat-card card-green p-3 h-100">
-              <div class="small fw-semibold text-muted">Total Dokumen Materi</div>
-              <div class="fs-2 fw-bold text-success my-1">4</div>
-              <div class="small text-muted">PDF, Modul & Bahan Ajar</div>
-            </div>
-          </div>
-          <div class="col-6 col-xl-3">
-            <div class="card stat-card card-yellow p-3 h-100">
-              <div class="small fw-semibold text-muted">Kategori Materi</div>
-              <div class="fs-2 fw-bold text-warning my-1">3</div>
-              <div class="small text-muted">Teori, Praktikum, Tugas</div>
-            </div>
-          </div>
-          <div class="col-6 col-xl-3">
-            <div class="card stat-card card-purple p-3 h-100">
-              <div class="small fw-semibold text-muted">Progress Belajar • Tugas Selesai</div>
-              <div class="d-flex align-items-center justify-content-between my-1">
-                <span class="fw-bold text-primary">Poin Belajar: 1,250 XP</span>
-                <span class="badge bg-primary rounded-pill">75%</span>
+        <!-- 1. TAB DASHBOARD -->
+        <div id="tab-dashboard" class="tab-section">
+          <!-- 4 Stat Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card card-blue p-3 h-100">
+                <div class="small fw-semibold text-muted">Total Mata Pelajaran</div>
+                <div class="fs-2 fw-bold text-primary my-1">3</div>
+                <div class="small text-muted">1 Baru ditambahkan minggu ini</div>
               </div>
-              <div class="progress" style="height: 8px;">
-                <div class="progress-bar bg-primary" style="width: 75%;"></div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card card-green p-3 h-100">
+                <div class="small fw-semibold text-muted">Total Dokumen Materi</div>
+                <div class="fs-2 fw-bold text-success my-1">4</div>
+                <div class="small text-muted">PDF, Modul & Bahan Ajar</div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card card-yellow p-3 h-100">
+                <div class="small fw-semibold text-muted">Kategori Materi</div>
+                <div class="fs-2 fw-bold text-warning my-1">3</div>
+                <div class="small text-muted">Teori, Praktikum, Tugas</div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card stat-card card-purple p-3 h-100">
+                <div class="small fw-semibold text-muted">Progress Belajar • Tugas Selesai</div>
+                <div class="d-flex align-items-center justify-content-between my-1">
+                  <span class="fw-bold text-primary">Poin Belajar: 1,250 XP</span>
+                  <span class="badge bg-primary rounded-pill">75%</span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                  <div class="progress-bar bg-primary" style="width: 75%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart & Materi Terbaru -->
+          <div class="row g-4">
+            <div class="col-12 col-lg-7">
+              <div class="panel-box h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold mb-0">Statistik Belajar per Mata Pelajaran</h5>
+                  <button class="btn btn-outline-primary btn-sm rounded-3" onclick="window.print()">📄 Laporan PDF</button>
+                </div>
+                <canvas id="belajarChart" height="170"></canvas>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+              <div class="panel-box h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h5 class="fw-bold mb-0">Materi Terbaru Diunggah</h5>
+                  <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="bukaTab('tab-materi')">+ Upload</button>
+                </div>
+
+                <div class="border rounded-4 p-3 mb-3">
+                  <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                      <div class="fw-bold small">Pengenalan Arsitektur MVC & Routing Laravel</div>
+                      <div class="text-muted small">Bahasa Pemrograman III (PHP/MySQL) • 5 hari yang lalu</div>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill">Teori</span>
+                  </div>
+                  <div class="progress mt-2" style="height: 6px;">
+                    <div class="progress-bar bg-primary" style="width: 80%;"></div>
+                  </div>
+                  <div class="text-end small text-muted mt-1">80% Selesai</div>
+                </div>
+
+                <div class="border rounded-4 p-3">
+                  <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                      <div class="fw-bold small">Modul Praktikum CRUD, Upload File & DomPDF</div>
+                      <div class="text-muted small">Bahasa Pemrograman III (PHP/MySQL) • 5 hari yang lalu</div>
+                    </div>
+                    <span class="badge text-white rounded-pill" style="background-color: #7c3aed;">Praktikum</span>
+                  </div>
+                  <div class="progress mt-2" style="height: 6px;">
+                    <div class="progress-bar" style="width: 65%; background-color: #7c3aed;"></div>
+                  </div>
+                  <div class="text-end small text-muted mt-1">65% Selesai</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Chart & Materi Terbaru -->
-        <div id="materi" class="row g-4">
-          <div class="col-12 col-lg-7">
-            <div class="panel-box h-100">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fw-bold mb-0">Statistik Belajar per Mata Pelajaran</h5>
-                <button class="btn btn-outline-primary btn-sm rounded-3" onclick="window.print()">📄 Laporan PDF</button>
+        <!-- 2. TAB MATA PELAJARAN -->
+        <div id="tab-mapel" class="tab-section d-none">
+          <div class="panel-box">
+            <h5 class="fw-bold mb-3">📖 Mata Pelajaran — PTIK 5D</h5>
+            <div class="row g-3">
+              <div class="col-12 col-md-4">
+                <div class="border rounded-4 p-3 h-100">
+                  <span class="badge bg-primary-subtle text-primary mb-2">Semester 5</span>
+                  <h6 class="fw-bold">Bahasa Pemrograman III (PHP/MySQL)</h6>
+                  <p class="small text-muted mb-2">Fokus pada MVC, Laravel, CRUD, dan laporan PDF.</p>
+                  <div class="small fw-semibold text-success">Progress: 75%</div>
+                </div>
               </div>
-              <canvas id="belajarChart" height="170"></canvas>
+              <div class="col-12 col-md-4">
+                <div class="border rounded-4 p-3 h-100">
+                  <span class="badge bg-success-subtle text-success mb-2">Semester 5</span>
+                  <h6 class="fw-bold">Basis Data & Pengembangan Web</h6>
+                  <p class="small text-muted mb-2">Relasi tabel, normalisasi database, dan integrasi web.</p>
+                  <div class="small fw-semibold text-success">Progress: 70%</div>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="border rounded-4 p-3 h-100">
+                  <span class="badge bg-warning-subtle text-warning-emphasis mb-2">Semester 5</span>
+                  <h6 class="fw-bold">Bahasa Pemrograman</h6>
+                  <p class="small text-muted mb-2">Dasar algoritma, logika pemrograman, dan struktur kode.</p>
+                  <div class="small fw-semibold text-success">Progress: 80%</div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="col-12 col-lg-5">
-            <div class="panel-box h-100">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 class="fw-bold mb-0">Materi Terbaru Diunggah</h5>
-                <a href="index.html" class="btn btn-primary btn-sm rounded-3">+ Upload</a>
-              </div>
+        <!-- 3. TAB KELOLA MATERI -->
+        <div id="tab-materi" class="tab-section d-none">
+          <div class="panel-box">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0">🗂️ Kelola Materi & Dokumen</h5>
+              <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="tambahMateriDemo()">+ Tambah Materi Demo</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle" id="tabelMateri">
+                <thead>
+                  <tr class="text-muted small">
+                    <th>Judul Materi</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Kategori</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody class="small">
+                  <tr>
+                    <td class="fw-semibold">Pengenalan Arsitektur MVC & Routing Laravel</td>
+                    <td>Bahasa Pemrograman III (PHP/MySQL)</td>
+                    <td><span class="badge bg-primary-subtle text-primary">Teori</span></td>
+                    <td><span class="badge bg-success">80% Selesai</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">Modul Praktikum CRUD, Upload File & DomPDF</td>
+                    <td>Bahasa Pemrograman III (PHP/MySQL)</td>
+                    <td><span class="badge bg-purple-subtle text-dark border">Praktikum</span></td>
+                    <td><span class="badge bg-warning text-dark">65% Selesai</span></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-semibold">Relasi Tabel Database & Query SQL</td>
+                    <td>Basis Data & Pengembangan Web</td>
+                    <td><span class="badge bg-info-subtle text-dark">Teori</span></td>
+                    <td><span class="badge bg-success">70% Selesai</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
-              <div class="border rounded-4 p-3 mb-3">
-                <div class="d-flex justify-content-between align-items-start gap-2">
-                  <div>
-                    <div class="fw-bold small">Pengenalan Arsitektur MVC & Routing Laravel</div>
-                    <div class="text-muted small">Bahasa Pemrograman III (PHP/MySQL) • 5 hari yang lalu</div>
-                  </div>
-                  <span class="badge bg-primary-subtle text-primary rounded-pill">Teori</span>
-                </div>
-                <div class="progress mt-2" style="height: 6px;">
-                  <div class="progress-bar bg-primary" style="width: 80%;"></div>
-                </div>
-                <div class="text-end small text-muted mt-1">80% Selesai</div>
+        <!-- 4. TAB TUGAS & KUIS -->
+        <div id="tab-kuis" class="tab-section d-none">
+          <div class="panel-box">
+            <h5 class="fw-bold mb-3">✅ Tugas & Kuis Interaktif</h5>
+            <div class="border rounded-4 p-3 mb-3">
+              <div class="fw-bold mb-2">Kuis Singkat: Apa fungsi utama file <code>routes/web.php</code> di Laravel?</div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis1" id="opsiA" value="salah">
+                <label class="form-check-label" for="opsiA">Menyimpan password database MySQL</label>
               </div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis1" id="opsiB" value="benar">
+                <label class="form-check-label" for="opsiB">Mendefinisikan rute URL dan menghubungkannya ke Controller/View</label>
+              </div>
+              <div class="form-check small mb-3">
+                <input class="form-check-input" type="radio" name="kuis1" id="opsiC" value="salah">
+                <label class="form-check-label" for="opsiC">Mengompres file gambar menjadi ZIP</label>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="cekJawabanKuis()">Cek Jawaban</button>
+              <div id="hasilKuis" class="small mt-2 fw-semibold"></div>
+            </div>
+          </div>
+        </div>
 
-              <div class="border rounded-4 p-3">
-                <div class="d-flex justify-content-between align-items-start gap-2">
-                  <div>
-                    <div class="fw-bold small">Modul Praktikum CRUD, Upload File & DomPDF</div>
-                    <div class="text-muted small">Bahasa Pemrograman III (PHP/MySQL) • 5 hari yang lalu</div>
-                  </div>
-                  <span class="badge bg-purple-subtle text-purple border rounded-pill">Praktikum</span>
+        <!-- 5. TAB SERTIFIKAT & PRESTASI -->
+        <div id="tab-sertifikat" class="tab-section d-none">
+          <div class="panel-box">
+            <h5 class="fw-bold mb-3">🏅 Sertifikat & Prestasi Belajar</h5>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="border rounded-4 p-3">
+                  <div class="fw-bold">🔥 Streak Belajar 5 Hari Beruntun</div>
+                  <div class="small text-muted">Aktif mengakses materi & modul pembelajaran kelas PTIK 5D.</div>
                 </div>
-                <div class="progress mt-2" style="height: 6px;">
-                  <div class="progress-bar bg-purple" style="width: 65%; background-color: #7c3aed;"></div>
-                </div>
-                <div class="text-end small text-muted mt-1">65% Selesai</div>
               </div>
+              <div class="col-12 col-md-6">
+                <div class="border rounded-4 p-3">
+                  <div class="fw-bold">⭐ Koleksi 1,250 XP</div>
+                  <div class="small text-muted">Progress penyelesaian modul dan latihan praktik berjalan baik.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. TAB JADWAL BELAJAR -->
+        <div id="tab-jadwal" class="tab-section d-none">
+          <div class="panel-box">
+            <h5 class="fw-bold mb-3">📅 Jadwal Belajar Mingguan — PTIK 5D</h5>
+            <div class="table-responsive">
+              <table class="table align-middle mb-0 small">
+                <thead>
+                  <tr class="text-muted">
+                    <th>Hari</th>
+                    <th>Kelas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Waktu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge bg-primary">Senin</span></td>
+                    <td>PTIK 5D</td>
+                    <td class="fw-semibold">Bahasa Pemrograman III (PHP/MySQL)</td>
+                    <td>08:00 - 10:30 WIB</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-info text-dark">Rabu</span></td>
+                    <td>PTIK 5D</td>
+                    <td class="fw-semibold">Basis Data & Pengembangan Web</td>
+                    <td>10:30 - 12:00 WIB</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-secondary">Kamis</span></td>
+                    <td>PTIK 5D</td>
+                    <td class="fw-semibold">Rekayasa Perangkat Lunak & UI/UX</td>
+                    <td>13:30 - 15:10 WIB</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge bg-success">Jumat</span></td>
+                    <td>PTIK 5D</td>
+                    <td class="fw-semibold">Praktikum Proyek E-Materi & Presentasi</td>
+                    <td>09:00 - 11:00 WIB</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -184,6 +352,57 @@
   </div>
 
   <script>
+    const menuLinks = document.querySelectorAll('#sidebarMenu .nav-link[data-tab]');
+    const tabSections = document.querySelectorAll('.tab-section');
+
+    function bukaTab(targetId) {
+      menuLinks.forEach((item) => {
+        const isTarget = item.getAttribute('data-tab') === targetId;
+        item.classList.toggle('nav-pill-active', isTarget);
+        item.classList.toggle('text-dark', !isTarget);
+      });
+
+      tabSections.forEach((section) => {
+        section.classList.toggle('d-none', section.id !== targetId);
+      });
+    }
+
+    menuLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        bukaTab(link.getAttribute('data-tab'));
+      });
+    });
+
+    function cekJawabanKuis() {
+      const terpilih = document.querySelector('input[name="kuis1"]:checked');
+      const hasil = document.getElementById('hasilKuis');
+      if (!terpilih) {
+        hasil.className = 'small mt-2 fw-semibold text-warning-emphasis';
+        hasil.textContent = 'Pilih salah satu jawaban terlebih dahulu ya.';
+        return;
+      }
+      if (terpilih.value === 'benar') {
+        hasil.className = 'small mt-2 fw-semibold text-success';
+        hasil.textContent = 'Benar! routes/web.php mengatur rute URL aplikasi web.';
+      } else {
+        hasil.className = 'small mt-2 fw-semibold text-danger';
+        hasil.textContent = 'Belum tepat, coba pilih opsi yang berhubungan dengan rute URL.';
+      }
+    }
+
+    function tambahMateriDemo() {
+      const tbody = document.querySelector('#tabelMateri tbody');
+      const barisBaru = document.createElement('tr');
+      barisBaru.innerHTML = `
+        <td class="fw-semibold">Modul Tambahan Praktikum E-Materi</td>
+        <td>Bahasa Pemrograman III (PHP/MySQL)</td>
+        <td><span class="badge bg-success-subtle text-success">Tugas</span></td>
+        <td><span class="badge bg-primary">Baru Ditambahkan</span></td>
+      `;
+      tbody.appendChild(barisBaru);
+    }
+
     const ctx = document.getElementById('belajarChart').getContext('2d');
     new Chart(ctx, {
       type: 'bar',
