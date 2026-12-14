@@ -260,24 +260,129 @@
 
         <!-- 4. TAB TUGAS & KUIS -->
         <div id="tab-kuis" class="tab-section d-none">
-          <div class="panel-box">
-            <h5 class="fw-bold mb-3">✅ Tugas & Kuis Interaktif</h5>
+          <div class="panel-box mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0">✅ Kuis Interaktif (5 Soal)</h5>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2" id="skorKuisBadge">Skor Kuis: 0 / 5</span>
+            </div>
+
+            <!-- Soal 1 -->
             <div class="border rounded-4 p-3 mb-3">
-              <div class="fw-bold mb-2">Kuis Singkat: Apa fungsi utama file <code>routes/web.php</code> di Laravel?</div>
+              <div class="fw-bold mb-2">1. Apa fungsi utama file <code>routes/web.php</code> di Laravel?</div>
               <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis1" id="opsiA" value="salah">
-                <label class="form-check-label" for="opsiA">Menyimpan password database MySQL</label>
+                <input class="form-check-input" type="radio" name="kuis1" id="q1a" value="salah">
+                <label class="form-check-label" for="q1a">Menyimpan password database MySQL</label>
               </div>
               <div class="form-check small mb-1">
-                <input class="form-check-input" type="radio" name="kuis1" id="opsiB" value="benar">
-                <label class="form-check-label" for="opsiB">Mendefinisikan rute URL dan menghubungkannya ke Controller/View</label>
+                <input class="form-check-input" type="radio" name="kuis1" id="q1b" value="benar">
+                <label class="form-check-label" for="q1b">Mendefinisikan rute URL dan menghubungkannya ke Controller/View</label>
               </div>
-              <div class="form-check small mb-3">
-                <input class="form-check-input" type="radio" name="kuis1" id="opsiC" value="salah">
-                <label class="form-check-label" for="opsiC">Mengompres file gambar menjadi ZIP</label>
+              <div class="form-check small">
+                <input class="form-check-input" type="radio" name="kuis1" id="q1c" value="salah">
+                <label class="form-check-label" for="q1c">Mengompres file gambar menjadi ZIP</label>
               </div>
-              <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="cekJawabanKuis()">Cek Jawaban</button>
-              <div id="hasilKuis" class="small mt-2 fw-semibold"></div>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="border rounded-4 p-3 mb-3">
+              <div class="fw-bold mb-2">2. Perintah Artisan manakah yang digunakan untuk menjalankan server pengembangan lokal Laravel?</div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis2" id="q2a" value="benar">
+                <label class="form-check-label" for="q2a"><code>php artisan serve</code></label>
+              </div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis2" id="q2b" value="salah">
+                <label class="form-check-label" for="q2b"><code>php artisan database:drop</code></label>
+              </div>
+              <div class="form-check small">
+                <input class="form-check-input" type="radio" name="kuis2" id="q2c" value="salah">
+                <label class="form-check-label" for="q2c"><code>git push origin main</code></label>
+              </div>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="border rounded-4 p-3 mb-3">
+              <div class="fw-bold mb-2">3. Dalam arsitektur MVC, komponen manakah yang bertugas mengatur logika aplikasi dan mengambil data?</div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis3" id="q3a" value="salah">
+                <label class="form-check-label" for="q3a">View (Blade)</label>
+              </div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis3" id="q3b" value="benar">
+                <label class="form-check-label" for="q3b">Controller & Model</label>
+              </div>
+              <div class="form-check small">
+                <input class="form-check-input" type="radio" name="kuis3" id="q3c" value="salah">
+                <label class="form-check-label" for="q3c">CSS Stylesheet</label>
+              </div>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="border rounded-4 p-3 mb-3">
+              <div class="fw-bold mb-2">4. File konfigurasi manakah pada Laravel yang menyimpan pengaturan nama database, username, dan password MySQL?</div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis4" id="q4a" value="benar">
+                <label class="form-check-label" for="q4a"><code>.env</code></label>
+              </div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis4" id="q4b" value="salah">
+                <label class="form-check-label" for="q4b"><code>package.json</code></label>
+              </div>
+              <div class="form-check small">
+                <input class="form-check-input" type="radio" name="kuis4" id="q4c" value="salah">
+                <label class="form-check-label" for="q4c"><code>README.md</code></label>
+              </div>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="border rounded-4 p-3 mb-3">
+              <div class="fw-bold mb-2">5. Mengapa GitHub Pages tidak bisa menjalankan query MySQL secara langsung?</div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis5" id="q5a" value="salah">
+                <label class="form-check-label" for="q5a">Karena GitHub Pages hanya mendukung bahasa Python</label>
+              </div>
+              <div class="form-check small mb-1">
+                <input class="form-check-input" type="radio" name="kuis5" id="q5b" value="salah">
+                <label class="form-check-label" for="q5b">Karena ukuran file HTML dibatasi 10 KB</label>
+              </div>
+              <div class="form-check small">
+                <input class="form-check-input" type="radio" name="kuis5" id="q5c" value="benar">
+                <label class="form-check-label" for="q5c">Karena GitHub Pages melayani situs statis (HTML/CSS/JS) tanpa server PHP/MySQL</label>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-primary btn-sm rounded-3" onclick="cekSemuaKuis()">Cek Semua Jawaban</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm rounded-3" onclick="resetKuis()">Reset Kuis</button>
+            </div>
+            <div id="hasilKuis" class="small mt-3 fw-semibold"></div>
+          </div>
+
+          <!-- Daftar Tugas -->
+          <div class="panel-box">
+            <h5 class="fw-bold mb-3">📝 Daftar Tugas Kuliah — PTIK 5D</h5>
+            <div class="list-group list-group-flush small">
+              <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                <div>
+                  <div class="fw-bold">Tugas 1: CRUD & Relasi Database E-Materi</div>
+                  <div class="text-muted">Bahasa Pemrograman III (PHP/MySQL) • Tenggat: Minggu Ini</div>
+                </div>
+                <span class="badge bg-success rounded-pill">Selesai</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                <div>
+                  <div class="fw-bold">Tugas 2: Cetak Laporan PDF & Validasi Form</div>
+                  <div class="text-muted">Bahasa Pemrograman III (PHP/MySQL) • Tenggat: Minggu Ini</div>
+                </div>
+                <span class="badge bg-success rounded-pill">Selesai</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                <div>
+                  <div class="fw-bold">Tugas 3: Dokumentasi & Publikasi Link Demo</div>
+                  <div class="text-muted">Praktikum Proyek E-Materi • Siap Presentasi</div>
+                </div>
+                <button type="button" class="btn btn-outline-primary btn-sm rounded-3" onclick="tandaiTugasSelesai(this)">Tandai Selesai</button>
+              </div>
             </div>
           </div>
         </div>
@@ -374,21 +479,55 @@
       });
     });
 
-    function cekJawabanKuis() {
-      const terpilih = document.querySelector('input[name="kuis1"]:checked');
+    function cekSemuaKuis() {
+      const daftarSoal = ['kuis1', 'kuis2', 'kuis3', 'kuis4', 'kuis5'];
+      let benar = 0;
+      let terjawab = 0;
+
+      daftarSoal.forEach((namaSoal) => {
+        const terpilih = document.querySelector(`input[name="${namaSoal}"]:checked`);
+        if (terpilih) {
+          terjawab++;
+          if (terpilih.value === 'benar') {
+            benar++;
+          }
+        }
+      });
+
       const hasil = document.getElementById('hasilKuis');
-      if (!terpilih) {
-        hasil.className = 'small mt-2 fw-semibold text-warning-emphasis';
-        hasil.textContent = 'Pilih salah satu jawaban terlebih dahulu ya.';
+      const badge = document.getElementById('skorKuisBadge');
+      badge.textContent = `Skor Kuis: ${benar} / ${daftarSoal.length}`;
+
+      if (terjawab < daftarSoal.length) {
+        hasil.className = 'small mt-3 fw-semibold text-warning-emphasis';
+        hasil.textContent = `Kamu baru menjawab ${terjawab} dari ${daftarSoal.length} soal. Skor sementara: ${benar}/${daftarSoal.length}.`;
         return;
       }
-      if (terpilih.value === 'benar') {
-        hasil.className = 'small mt-2 fw-semibold text-success';
-        hasil.textContent = 'Benar! routes/web.php mengatur rute URL aplikasi web.';
+
+      if (benar === daftarSoal.length) {
+        hasil.className = 'small mt-3 fw-semibold text-success';
+        hasil.textContent = `Mantap! Semua jawaban benar (${benar}/${daftarSoal.length}).`;
       } else {
-        hasil.className = 'small mt-2 fw-semibold text-danger';
-        hasil.textContent = 'Belum tepat, coba pilih opsi yang berhubungan dengan rute URL.';
+        hasil.className = 'small mt-3 fw-semibold text-primary';
+        hasil.textContent = `Hasil kuis: ${benar} benar dari ${daftarSoal.length} soal. Silakan periksa kembali opsi yang belum tepat.`;
       }
+    }
+
+    function resetKuis() {
+      ['kuis1', 'kuis2', 'kuis3', 'kuis4', 'kuis5'].forEach((namaSoal) => {
+        document.querySelectorAll(`input[name="${namaSoal}"]`).forEach((radio) => {
+          radio.checked = false;
+        });
+      });
+      document.getElementById('skorKuisBadge').textContent = 'Skor Kuis: 0 / 5';
+      document.getElementById('hasilKuis').textContent = '';
+    }
+
+    function tandaiTugasSelesai(tombol) {
+      const badge = document.createElement('span');
+      badge.className = 'badge bg-success rounded-pill';
+      badge.textContent = 'Selesai';
+      tombol.replaceWith(badge);
     }
 
     function tambahMateriDemo() {
