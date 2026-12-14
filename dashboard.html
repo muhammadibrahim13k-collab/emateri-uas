@@ -39,6 +39,46 @@
       padding: 24px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
+    .cert-showcase {
+      background: linear-gradient(135deg, #fffbeb 0%, #f5f3ff 55%, #eff6ff 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.14);
+    }
+    .cert-seal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.28);
+      flex-shrink: 0;
+    }
+    .badge-card {
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .badge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    @media print {
+      .sidebar, .no-print {
+        display: none !important;
+      }
+      .cert-showcase {
+        box-shadow: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -79,7 +119,7 @@
 
       <!-- Main Content -->
       <main class="col-12 col-md-9 col-lg-10 p-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 no-print">
           <div>
             <div class="text-muted small">Selamat datang kembali,</div>
             <h2 class="fw-bold mb-0">Muhammad Ibrahim! ✨👋</h2>
@@ -389,19 +429,85 @@
 
         <!-- 5. TAB SERTIFIKAT & PRESTASI -->
         <div id="tab-sertifikat" class="tab-section d-none">
-          <div class="panel-box">
-            <h5 class="fw-bold mb-3">🏅 Sertifikat & Prestasi Belajar</h5>
-            <div class="row g-3">
-              <div class="col-12 col-md-6">
-                <div class="border rounded-4 p-3">
-                  <div class="fw-bold">🔥 Streak Belajar 5 Hari Beruntun</div>
-                  <div class="small text-muted">Aktif mengakses materi & modul pembelajaran kelas PTIK 5D.</div>
+          <!-- Kartu Sertifikat Utama -->
+          <div class="cert-showcase mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="cert-seal">🏆</div>
+                <div>
+                  <span class="badge bg-warning-subtle text-dark border border-warning rounded-pill px-3 py-1 mb-1">
+                    Sertifikat Penyelesaian Modul
+                  </span>
+                  <h4 class="fw-bold mb-0">Sertifikat Prestasi Belajar E-Materi</h4>
+                  <div class="small text-muted">Program Kelas PTIK 5D • E-Materi Learning Portal</div>
                 </div>
               </div>
-              <div class="col-12 col-md-6">
-                <div class="border rounded-4 p-3">
-                  <div class="fw-bold">⭐ Koleksi 1,250 XP</div>
-                  <div class="small text-muted">Progress penyelesaian modul dan latihan praktik berjalan baik.</div>
+              <button type="button" class="btn btn-dark btn-sm rounded-3 no-print" onclick="window.print()">
+                🖨️ Cetak Sertifikat
+              </button>
+            </div>
+
+            <div class="bg-white rounded-4 p-4 border mb-4 text-center">
+              <div class="small text-uppercase text-muted fw-semibold">Diberikan dengan bangga kepada</div>
+              <h3 class="fw-bold text-primary my-2">Muhammad Ibrahim</h3>
+              <p class="small text-muted mx-auto mb-3" style="max-width: 620px;">
+                Atas keaktifan menyelesaikan modul pembelajaran, latihan praktik, serta pengumpulan tugas pada mata pelajaran
+                <strong>Bahasa Pemrograman III (PHP/MySQL)</strong> dan <strong>Basis Data & Pengembangan Web</strong>.
+              </p>
+              <div class="d-flex flex-wrap justify-content-center gap-3 small">
+                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">⭐ Total: 1,250 XP</span>
+                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">✅ Progress: 75%</span>
+                <span class="badge bg-warning-subtle text-dark rounded-pill px-3 py-2">👨‍🏫 Dosen: Ahmad Zaki, M.Kom</span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted pt-2 border-top">
+              <div>ID Sertifikat: <strong>EM-PTIK5D-2026-001</strong></div>
+              <div>Status: <span class="badge bg-success rounded-pill">Terverifikasi</span></div>
+            </div>
+          </div>
+
+          <!-- Lencana / Achievement Badges -->
+          <div class="panel-box no-print">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="fw-bold mb-0">🏅 Koleksi Lencana & Pencapaian Siswa</h5>
+              <span class="small text-muted">3 dari 4 Lencana Terbuka</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="badge-card h-100">
+                  <div class="fs-3 mb-2">🔥</div>
+                  <div class="fw-bold small">Streak 5 Hari Beruntun</div>
+                  <div class="text-muted small mb-2">Konsisten membuka materi 5 hari berturut-turut.</div>
+                  <span class="badge bg-success-subtle text-success rounded-pill">Terbuka</span>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="badge-card h-100">
+                  <div class="fs-3 mb-2">⚡</div>
+                  <div class="fw-bold small">Kolektor 1,250 XP</div>
+                  <div class="text-muted small mb-2">Mengumpulkan poin dari modul & latihan praktik.</div>
+                  <span class="badge bg-success-subtle text-success rounded-pill">Terbuka</span>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="badge-card h-100">
+                  <div class="fs-3 mb-2">💻</div>
+                  <div class="fw-bold small">Praktikum MVC & CRUD</div>
+                  <div class="text-muted small mb-2">Menyelesaikan modul dasar Laravel & database.</div>
+                  <span class="badge bg-success-subtle text-success rounded-pill">Terbuka</span>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6 col-xl-3">
+                <div class="badge-card h-100 bg-light opacity-75">
+                  <div class="fs-3 mb-2">👑</div>
+                  <div class="fw-bold small">Master 100% Modul</div>
+                  <div class="text-muted small mb-2">Selesaikan seluruh modul & kuis hingga 100%.</div>
+                  <span class="badge bg-secondary-subtle text-secondary rounded-pill">Terkunci (75%)</span>
                 </div>
               </div>
             </div>
