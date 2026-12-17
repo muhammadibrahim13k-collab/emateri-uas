@@ -110,6 +110,30 @@ class MateriController extends Controller
         return redirect()->route('materi.index')->with('success', 'Materi berhasil dihapus.');
     }
 
+    public function bukaFile(Materi $materi)
+    {
+        if ($materi->file_materi && Storage::disk('public')->exists($materi->file_materi)) {
+            $fullPath = Storage::disk('public')->path($materi->file_materi);
+            $ext = strtolower(pathinfo($fullPath, PATHINFO_EXTENSION));
+
+            if ($ext === 'pdf') {
+                $header = @file_get_contents($fullPath, false, null, 0, 5);
+                if ($header === '%PDF-') {
+                    return response()->file($fullPath);
+                }
+            } elseif (in_array($ext, ['doc', 'docx', 'ppt', 'pptx'])) {
+                return response()->download($fullPath);
+            }
+        }
+
+        $materi->load(['mataPelajaran', 'kategori', 'user']);
+        $materis = collect([$materi]);
+        $pdf = Pdf::loadView('materi.pdf', compact('materis'));
+        $namaFile = str($materi->judul)->slug() . '.pdf';
+
+        return $pdf->stream($namaFile);
+    }
+
     public function exportPdf(Request $request)
     {
         $query = Materi::with(['mataPelajaran', 'kategori', 'user']);

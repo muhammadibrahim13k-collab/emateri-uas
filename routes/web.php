@@ -6,6 +6,7 @@ use App\Models\Kategori;
 use App\Models\MataPelajaran;
 use App\Models\Materi;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Facades\Socialite;
@@ -29,10 +30,13 @@ Route::get('/auth/github/callback', function () {
             ]);
         }
 
+        $existingUser = User::where('email', $githubUser->getEmail())->first();
+
         $user = User::updateOrCreate(
             ['email' => $githubUser->getEmail()],
             [
                 'name' => $githubUser->getName() ?: $githubUser->getNickname(),
+                'role' => $existingUser?->role ?? 'siswa',
                 'password' => bcrypt(str()->random(24)),
             ]
         );
@@ -40,13 +44,30 @@ Route::get('/auth/github/callback', function () {
         Auth::login($user, true);
         request()->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'));
+        $redirectRoute = $user->role === 'guru' ? route('materi.index') : route('dashboard');
+
+        return redirect()->intended($redirectRoute);
     } catch (\Throwable $e) {
         return redirect()->route('login')->withErrors([
             'email' => 'Gagal login menggunakan GitHub. Silakan coba lagi.',
         ]);
     }
 });
+
+// Rute pengalihan otomatis setelah login standar
+Route::get('/redirect-by-role', function (Request $request) {
+    $role = $request->user()?->role;
+
+    if ($role === 'guru') {
+        return redirect()->route('materi.index');
+    }
+
+    if ($role === 'admin') {
+        return redirect()->route('dashboard');
+    }
+
+    return redirect()->route('dashboard');
+})->middleware(['auth'])->name('role.redirect');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
@@ -67,6 +88,7 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 
     Route::get('/materi/export-pdf', [MateriController::class, 'exportPdf'])->name('materi.pdf');
+    Route::get('/materi/{materi}/file', [MateriController::class, 'bukaFile'])->name('materi.file');
     Route::resource('materi', MateriController::class);
     Route::resource('mapel', MataPelajaranController::class);
 

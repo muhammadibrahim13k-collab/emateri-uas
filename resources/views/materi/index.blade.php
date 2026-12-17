@@ -112,20 +112,15 @@
 
     <div class="materi-row-card {{ $bgClass }}">
         <div class="row align-items-center g-3">
-            {{-- Nomor & Judul + Deskripsi dengan Background --}}
+            {{-- Nomor & Judul dengan Background --}}
             <div class="col-12 col-lg-5">
-                <div class="d-flex align-items-start gap-3">
-                    <span class="badge rounded-circle bg-dark text-white d-flex align-items-center justify-content-center flex-shrink-0 mt-1"
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge rounded-circle bg-dark text-white d-flex align-items-center justify-content-center flex-shrink-0"
                           style="width: 30px; height: 30px;">
                         {{ $nomorUrut }}
                     </span>
-                    <div>
-                        <div class="teks-bg-judul mb-1">
-                            <span class="fw-bold text-dark">{{ $item->judul }}</span>
-                        </div>
-                        <div class="small text-secondary px-2 py-1 rounded-3" style="background: rgba(255,255,255,0.65);">
-                            {{ $item->deskripsi }}
-                        </div>
+                    <div class="teks-bg-judul">
+                        <span class="fw-bold text-dark">{{ $item->judul }}</span>
                     </div>
                 </div>
             </div>
@@ -145,26 +140,34 @@
                 </span>
             </div>
 
-            {{-- Tombol Buka File & Aksi Edit/Hapus --}}
-            <div class="col-6 col-md-3 col-lg-2 text-end">
-                <div class="d-flex flex-wrap justify-content-end gap-1">
+            {{-- Nama File, Tombol Buka File & Aksi Edit/Hapus --}}
+            <div class="col-12 col-md-3 col-lg-2 text-md-end">
+                <div class="d-flex flex-column align-items-md-end gap-1">
                     @if ($item->file_materi)
-                        <a href="{{ asset('storage/' . $item->file_materi) }}" target="_blank"
-                           class="btn btn-sm bg-white text-primary border border-primary-subtle rounded-3 px-2 py-1 fw-semibold">
-                            <i class="bi bi-box-arrow-up-right me-1"></i>Buka File
-                        </a>
+                        <span class="small text-muted text-truncate" style="max-width: 190px;" title="{{ basename($item->file_materi) }}">
+                            <i class="bi bi-file-earmark-text me-1"></i>{{ basename($item->file_materi) }}
+                        </span>
+                        <div class="d-flex flex-wrap justify-content-md-end gap-1">
+                            <a href="{{ route('materi.file', $item->id) }}" target="_blank"
+                               class="btn btn-sm bg-white text-primary border border-primary-subtle rounded-3 px-2 py-1 fw-semibold">
+                                <i class="bi bi-box-arrow-up-right me-1"></i>Buka File
+                            </a>
+                    @else
+                        <span class="badge bg-secondary-subtle text-secondary">Tanpa File</span>
+                        <div class="d-flex flex-wrap justify-content-md-end gap-1">
                     @endif
-                    <a href="{{ route('materi.edit', $item->id) }}" class="btn btn-sm btn-warning rounded-3 px-2 py-1" title="Edit">
-                        <i class="bi bi-pencil-square"></i>
-                    </a>
-                    <form action="{{ route('materi.destroy', $item->id) }}" method="POST" class="d-inline"
-                          onsubmit="return confirm('Yakin ingin menghapus materi ini?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-danger rounded-3 px-2 py-1" title="Hapus">
-                            <i class="bi bi-trash"></i>
-                        </button>
-                    </form>
+                            <a href="{{ route('materi.edit', $item->id) }}" class="btn btn-sm btn-warning rounded-3 px-2 py-1" title="Edit">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <form action="{{ route('materi.destroy', $item->id) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Yakin ingin menghapus materi ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger rounded-3 px-2 py-1" title="Hapus">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
                 </div>
             </div>
         </div>
