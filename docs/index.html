@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Materi | Sistem Informasi Pengelolaan Materi Pembelajaran</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #eef4ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 32px 18px;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 16px 40px rgba(79, 70, 229, 0.08);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #4338ca;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #475569;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .meta span {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      font-size: 17px;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+    .card ul {
+      padding-left: 18px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      padding-top: 8px;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">E-MATERI • PLATFORM BAHAN AJAR</div>
+      <h1>E-Materi</h1>
+      <p class="subtitle">Sistem Informasi Pengelolaan Materi Pembelajaran Berbasis Web untuk Siswa, Guru, dan Admin</p>
+      <div class="meta">
+        <span>Muhammad Ibrahim (2524126)</span>
+        <span>UAS Bahasa Pemrograman III</span>
+        <span>Laravel • MySQL • Bootstrap 5 • DomPDF</span>
+      </div>
+      <a class="btn" href="https://github.com/muhammadibrahim13k-collab/emateri-uas" target="_blank">Lihat Repositori GitHub</a>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Fitur Utama</h2>
+        <ul>
+          <li>Dashboard statistik mata pelajaran, dokumen materi, dan progres belajar</li>
+          <li>Kelola materi pembelajaran (tambah, ubah, hapus, cari &amp; filter)</li>
+          <li>Buka &amp; unduh fail materi serta eksport laporan PDF (DomPDF)</li>
+          <li>Autentikasi multi-role (Admin, Guru, Siswa) &amp; login OAuth GitHub</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Modul Bahan Ajar</h2>
+        <ul>
+          <li>Normalisasi Database &amp; Relasi Tabel MySQL</li>
+          <li>Arsitektur MVC &amp; Routing Laravel</li>
+          <li>Praktikum CRUD, Upload File &amp; DomPDF</li>
+          <li>Relasi Tabel &amp; Migration MySQL</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Teknologi &amp; Struktur</h2>
+        <ul>
+          <li>Framework: Laravel &amp; Blade Templates</li>
+          <li>Database: MySQL (`db_emateri`)</li>
+          <li>Antarmuka: Bootstrap 5 &amp; gaya kad moden</li>
+          <li>Pelaporan: Laravel DomPDF</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">
+      E-Materi • Muhammad Ibrahim (2524126) • https://muhammadibrahim13k-collab.github.io/emateri-uas/
+    </div>
+  </div>
+</body>
+</html>
